@@ -1,4 +1,4 @@
-"""Grafiken zur Vorlesung 5: Spannung, Dehnung, Stoffgesetz.
+"""Grafiken zur Vorlesung 5: Dehnung, Spannung, Stoffgesetz.
 
 Feder als Modell, Spannung (viele kleine Federn im Querschnitt), Normal- und Schubspannung, abgesetzter Stab,
 Kerbe, Dehnung am Gummiband, Zugversuch, Querkontraktion/Schub/Wärmedehnung, Beispiel Kupferkabel,
@@ -151,7 +151,7 @@ def feder_modell():
     abb = Abbildung(900, 510, "Die Feder als Modell für den Stab")
     xw, L0, u = 60, 110, 30                     # Wand, Federlänge unbelastet, Verschiebung
     xs, ls, us = 500, 150, 22                   # Stab: Wand, Länge, Verlängerung (überhöht)
-    r1, r2, r3 = 95, 250, 425                   # Zeilen
+    r1, r3, r2 = 95, 250, 405   # Reihenfolge: eine Feder, hintereinander, nebeneinander                   # Zeilen
 
     # --- eine Feder
     e = abb.ebene("feder", "Feder")
@@ -552,6 +552,26 @@ def stoffgesetz():
     e.append(kraft(xp, 40, 90, "F", laenge=30, ziehend=True, label_seite=-1))
     e.append(kraft(xp, 420, -90, "F", laenge=30, ziehend=True, label_seite=-1))
 
+    # links: Zugstab, oben fest gelagert – unverformt (Länge l_0) und verformt (durch F um Δl länger)
+    e = abb.ebene("stab-kreis", "Zugstab unverformt und verformt")
+    yo, l0, dl, b = 60, 250, 44, 22                                    # Decke, Länge, Verlängerung, Breite
+    x1, x2 = 75, 205                                                   # unverformt, verformt
+    for x in (x1, x2):
+        e.append(_decke(x, yo, 60))
+    e.append(rechteck(x1 - b / 2, yo, x1 + b / 2, yo + l0))
+    e.append(text(x1, yo + 100, "E", GRUEN, 16))
+    e.append(text(x1, yo + 126, "A", GRUEN, 16))
+    e.append(mass(x1 - b / 2, yo, x1 - b / 2, yo + l0, "l_0", abstand=-20))
+    e.append(text(x1, yo + l0 + dl + 64, "[unverformt]", "#444444", 14, italic=False))
+    yu = yo + l0 + dl
+    e.append(rechteck(x2 - b / 2, yo, x2 + b / 2, yu))
+    e.append(kraft(x2, yu, -90, "F", laenge=44, ziehend=True, label_seite=1))
+    e.append(mass(x2 - b / 2, yo, x2 - b / 2, yo + l0, "l_0", abstand=-20))
+    e.append(gestrichelt(x2 - b / 2 - 26, yo + l0, x2 + b / 2 + 40, yo + l0))
+    e.append(linie(x2 + b / 2 + 4, yu, x2 + b / 2 + 40, yu, GRUEN, STRICH["duenn"]))
+    e.append(mass(x2 + b / 2, yo + l0, x2 + b / 2, yu, "[Δ]l", abstand=32, aussen=True, hilfslinien=False))
+    e.append(text(x2, yo + l0 + dl + 64, "[verformt]", "#444444", 14, italic=False))
+
     # F-u-Diagramm
     e = abb.ebene("achsen-fu", "Achsen F, u")
     e.append(koord_xy(*D, 540, 360, xlabel="u", ylabel="F"))
@@ -655,13 +675,13 @@ def waermedehnung():
     e.append(rechteck(xw, 218, xw + lw + dl, 242, "#f6d9c8"))
     e.append(text(xw + lw / 2, 230, "[Δ]T > [0]", SCHWARZ, 17))
     e.append(mass(xw + lw, 218, xw + lw + dl, 218, "[Δ]l_T", abstand=18, aussen=True))
-    e.append(hinweis(xw, 290, "länger, aber ohne Kraft: spannungsfrei", groesse=14))
+    e.append(hinweis(xw, 290, "länger, ganz ohne Kraft", groesse=14))
     e = abb.ebene("kalt", "Abgekühlt")
     e.append(rechteck(xw, 218, xw + lw - dl, 242, "#d6e2f3"))
     e.append(rechteck(xw, 218, xw + lw, 242, "none", GRAU, STRICH["duenn"], strich="5 4"))
     e.append(text(xw + (lw - dl) / 2, 230, "[Δ]T < [0]", SCHWARZ, 17))
     e.append(mass(xw + lw - dl, 218, xw + lw, 218, "[Δ]l_T", abstand=18, aussen=True))
-    e.append(hinweis(xw, 290, "kürzer, ebenfalls spannungsfrei", groesse=14))
+    e.append(hinweis(xw, 290, "kürzer, ebenfalls ohne Kraft", groesse=14))
     return abb.speichern(ZIEL / "waermedehnung.svg")
 
 
@@ -720,7 +740,7 @@ def kupferkabel():
 # =====================================================================
 def zusammenfassung():
     W, H, rand = 300, 220, 15
-    abb = Abbildung(3 * W + 4 * rand, 2 * H + 3 * rand, "Zusammenfassung: Spannung, Dehnung, Stoffgesetz")
+    abb = Abbildung(3 * W + 4 * rand, 2 * H + 3 * rand, "Zusammenfassung: Dehnung, Spannung, Stoffgesetz")
 
     def kachel(e, spalte, zeile, titel, formel):
         x, y = rand + spalte * (W + rand), rand + zeile * (H + rand)
@@ -741,7 +761,7 @@ def zusammenfassung():
     e.append(kraft(x + 177, yy, 0, "F", laenge=40, ziehend=True, label_seite=1))
 
     e = abb.ebene("k-spannung", "Spannung")
-    x, y = kachel(e, 1, 0, "Spannung", "σ = N / A")
+    x, y = kachel(e, 2, 0, "Spannung", "σ = N / A")
     yy = y + 90
     e.append(stab(x + 60, x + 150, yy, 40))
     e.append(kraft(x + 60, yy, 180, "", laenge=34, ziehend=True))
@@ -750,7 +770,7 @@ def zusammenfassung():
     e.append(text(x + 196, yy, "σ", ROT, 19, anker="start"))
 
     e = abb.ebene("k-dehnung", "Dehnung")
-    x, y = kachel(e, 2, 0, "Dehnung", ["ε = [Δ]l / l", "[allgemein]  ε = [d]u / [d]x"])
+    x, y = kachel(e, 1, 0, "Dehnung", ["ε = [Δ]l / l", "[allgemein]  ε = [d]u / [d]x"])
     for (yy, laenge, n) in ((y + 60, 150, 5), (y + 100, 225, 5)):
         e.append(rechteck(x + 30, yy - 4, x + 30 + laenge, yy + 4, "#e9dcc6", "#6b5a40", STRICH["duenn"]))
         for k in range(n + 1):
@@ -794,9 +814,9 @@ def stab_gelenkig(x1, y1, x2, y2, dicke=5):
     return gruppe([balken(x1, y1, x2, y2, dicke=dicke), kreis(x1, y1, 3.6), kreis(x2, y2, 3.6)])
 
 
-# 5.1  Zugversuch: Probe mit Messlänge und Durchmesser (Götz 2.1.1)
-def aufgabe_5_1():
-    abb, e = _aufgabe("Aufgabe 5.1", 600, 180)
+# 5.3  Zugversuch: Probe mit Messlänge und Durchmesser (Götz 2.1.1)
+def aufgabe_5_3():
+    abb, e = _aufgabe("Aufgabe 5.3", 600, 180)
     x0, x1, y, d = 90, 510, 85, 40
     e.append(stab(x0, x1, y, d))
     for xm in (150, 450):
@@ -805,13 +825,13 @@ def aufgabe_5_1():
     e.append(kraft(x1, y, 0, "F", laenge=50, ziehend=True, label_seite=1))
     e.append(mass(150, y - d / 2, 450, y - d / 2, "l_0", abstand=24))
     e.append(mass(300, y - d / 2, 300, y + d / 2, "d_0", abstand=-44, hilfslinien=False))
-    return abb.speichern(ZIEL / "aufgabe-5-1.svg")
+    return abb.speichern(ZIEL / "aufgabe-5-3.svg")
 
 
-# 5.2  Körper an zwei schrägen Stäben (Götz 2.2.2)
-def aufgabe_5_2():
+# 5.4  Körper an zwei schrägen Stäben (Götz 2.2.2)
+def aufgabe_5_4():
     from grafiken_grundlagen import deckenlager
-    abb, e = _aufgabe("Aufgabe 5.2", 520, 375)
+    abb, e = _aufgabe("Aufgabe 5.4", 520, 375)
     yd, a = 60, 180
     w = a / math.tan(math.radians(60))
     xm = 260
@@ -827,49 +847,50 @@ def aufgabe_5_2():
     e.append(kraft(K[0], K[1] + 54, -90, "F_G", laenge=46, ziehend=True, label_seite=-1))
     e.append(mass(xm + w, yd, xm + w, K[1], "a", abstand=50))
     e.append(text(xm - w / 2 - 18, yd + a / 2, "d", GRUEN, 17, anker="end"))
-    return abb.speichern(ZIEL / "aufgabe-5-2.svg")
+    return abb.speichern(ZIEL / "aufgabe-5-4.svg")
 
 
-# 5.3  Abgesetzte Welle mit zwei Zugkräften
-def aufgabe_5_3():
-    abb, e = _aufgabe("Aufgabe 5.3", 640, 230)
+# 5.5  Abgesetzte Welle mit zwei Zugkräften
+def aufgabe_5_5():
+    abb, e = _aufgabe("Aufgabe 5.5", 640, 230)
     x0, xm, x1, y = 70, 340, 520, 95
     h1, h2 = 60, 36
     e.append(einspannung(x0, y, 90, "links"))
     e.append(stab(x0, xm, y, h1))
     e.append(stab(xm, x1, y, h2))
-    for sy in (-1, 1):
-        e.append(pfeil(xm + 2, y + sy * (h2 / 2 + 6), xm + 48, y + sy * (h2 / 2 + 6), ROT, STRICH["dick"]))
-    e.append(text(xm + 54, y - h2 / 2 - 14, "F_1", ROT, anker="start"))
+    e.append(pfeil(xm + 55, y, xm, y, ROT, STRICH["dick"]))            # F_1 nach links, auf der Wirkungslinie von F_2
+    e.append(text(xm + 28, y - h2 / 2 - 24, "F_1", ROT))
     e.append(kraft(x1, y, 0, "F_2", laenge=50, ziehend=True, label_seite=1))
     e.append(mass(x0, y + h1 / 2, xm, y + h1 / 2, "l_1", abstand=-34))
     e.append(mass(xm, y + h1 / 2, x1, y + h1 / 2, "l_2", abstand=-34))
     e.append(text((x0 + xm) / 2, y, "d_1", GRUEN, 17))
-    e.append(text((xm + x1) / 2 + 30, y, "d_2", GRUEN, 17))
-    return abb.speichern(ZIEL / "aufgabe-5-3.svg")
+    e.append(text((xm + x1) / 2 + 40, y, "d_2", GRUEN, 17))
+    return abb.speichern(ZIEL / "aufgabe-5-5.svg")
 
 
-# 5.4  Starrer Balken am Festlager, von einer Pendelstütze waagerecht gehalten
-def aufgabe_5_4():
-    abb, e = _aufgabe("Aufgabe 5.4", 560, 460)
+# 5.6  Starrer Balken am Festlager, von einer Pendelstütze waagerecht gehalten
+def aufgabe_5_6():
+    abb, e = _aufgabe("Aufgabe 5.6", 560, 460)
     xA, xF, xB, y, yb = 80, 380, 480, 140, 380
-    e.append(balken(xA, y, xB, y, dicke=10))
-    e.append(festlager(xA, y + 5, label="A", label_pos=(-22, 8)))
-    e.append(stab_gelenkig(xB, y + 5, xB, yb))
+    t = 10                                                             # halbe Balkendicke (wie Aufgabe 5.7)
+    e.append(balken(xA, y, xB, y, dicke=2 * t))
+    e.append(festlager(xA, y + t, label="A", label_pos=(-22, 8)))
+    e.append(stab_gelenkig(xB, y + t, xB, yb))
     e.append(festlager(xB, yb, label="C", label_pos=(24, 8)))
-    e.append(text(xB - 4, y - 22, "B", GRUEN, anker="middle"))
-    e.append(kraft(xF, y - 5, -90, "F", laenge=50, label_seite=1))
+    e.append(text(xB - 4, y - 26, "B", GRUEN, anker="middle"))
+    e.append(kraft(xF, y - t, -90, "F", laenge=50, label_seite=1))
     e.append(mass(xA, y, xF, y, "a", abstand=58))
     e.append(mass(xA, y, xB, y, "l", abstand=86))
-    e.append(mass(xB, y + 5, xB, yb, "h", abstand=-40))
+    e.append(mass(xB, y + t, xB, yb, "h", abstand=-40))
     e.append(text(xB - 14, (y + yb) / 2, "d", GRUEN, 17, anker="end"))
-    e.append(hinweis(xA + 60, y + 30, "starr"))
-    return abb.speichern(ZIEL / "aufgabe-5-4.svg")
+    e.append(linie(xA + 128, y + 4, xA + 104, y + 38, "#444444", STRICH["duenn"]))   # Hinweisstrich auf den Balken
+    e.append(hinweis(xA + 104, y + 48, "starr", anker="end"))
+    return abb.speichern(ZIEL / "aufgabe-5-6.svg")
 
 
-# 5.5  Starrer Balken an zwei unterschiedlich langen Seilen, ohne Führung
-def aufgabe_5_5():
-    abb, e = _aufgabe("Aufgabe 5.5", 560, 450)
+# 5.7  Starrer Balken an zwei unterschiedlich langen Seilen, ohne Führung
+def aufgabe_5_7():
+    abb, e = _aufgabe("Aufgabe 5.7", 560, 450)
     x1, x2, y1d, y2d, yb = 130, 430, 45, 195, 345
     e.append(_decke(x1, y1d, 80))
     e.append(_decke(x2, y2d, 80))
@@ -886,11 +907,57 @@ def aufgabe_5_5():
     e.append(mass(x1, yb + 14, (x1 + x2) / 2, yb + 14, "b/2", abstand=-30))
     e.append(mass((x1 + x2) / 2, yb + 14, x2, yb + 14, "b/2", abstand=-30))
     e.append(hinweis((x1 + x2) / 2 + 30, yb + 4, "starr", groesse=13))
-    return abb.speichern(ZIEL / "aufgabe-5-5.svg")
+    return abb.speichern(ZIEL / "aufgabe-5-7.svg")
+
+
+# 5.1  Abgesetzte Welle mit einer Zugkraft am Ende
+def aufgabe_5_1():
+    abb, e = _aufgabe("Aufgabe 5.1", 620, 220)
+    x0, xm, x1, y = 70, 310, 490, 90
+    h1, h2 = 54, 36
+    e.append(einspannung(x0, y, 84, "links"))
+    e.append(stab(x0, xm, y, h1))
+    e.append(stab(xm, x1, y, h2))
+    e.append(kraft(x1, y, 0, "F", laenge=55, ziehend=True, label_seite=1))
+    e.append(mass(x0, y + h1 / 2, xm, y + h1 / 2, "l_1", abstand=-34))
+    e.append(mass(xm, y + h1 / 2, x1, y + h1 / 2, "l_2", abstand=-34))
+    e.append(text((x0 + xm) / 2, y, "d_1", GRUEN, 17))
+    e.append(text((xm + x1) / 2, y, "d_2", GRUEN, 17))
+    return abb.speichern(ZIEL / "aufgabe-5-1.svg")
+
+
+# 5.2  Stab zwischen zwei starren Wänden, erwärmt
+def aufgabe_5_2():
+    abb, e = _aufgabe("Aufgabe 5.2", 600, 200)
+    x0, x1, y, h = 90, 500, 80, 30
+    e.append(einspannung(x0, y, 80, "links"))
+    e.append(einspannung(x1, y, 80, "rechts"))
+    e.append(rechteck(x0, y - h / 2, x1, y + h / 2, "#f6d9c8"))
+    e.append(text((x0 + x1) / 2, y, "[Δ]T", SCHWARZ, 18))
+    e.append(text(x0 + 70, y, "d", GRUEN, 17))
+    e.append(mass(x0, y + h / 2, x1, y + h / 2, "l", abstand=-34))
+    return abb.speichern(ZIEL / "aufgabe-5-2.svg")
+
+
+# 5.8  Stab, an einem Ende fest, am anderen über eine Feder an der Wand; erwärmt
+def aufgabe_5_8():
+    abb, e = _aufgabe("Aufgabe 5.8", 620, 210)
+    x0, xs, xw, y, h = 70, 400, 540, 85, 30
+    e.append(einspannung(x0, y, 80, "links"))
+    e.append(einspannung(xw, y, 80, "rechts"))
+    e.append(rechteck(x0, y - h / 2, xs, y + h / 2, "#f6d9c8"))
+    e.append(rechteck(xs, y - 18, xs + 7, y + 18, "#cfcfcf"))
+    e.append(feder_h(xs + 7, xw, y, breite=18, windungen=6))
+    e.append(text((x0 + xs) / 2, y, "[Δ]T", SCHWARZ, 18))
+    e.append(text((x0 + xs) / 2, y - h / 2 - 16, "E, A, α_T", GRUEN, 16))
+    e.append(text((xs + xw) / 2 + 4, y - 30, "c", GRUEN, 18))
+    e.append(mass(x0, y + h / 2, xs, y + h / 2, "l", abstand=-34))
+    return abb.speichern(ZIEL / "aufgabe-5-8.svg")
 
 
 if __name__ == "__main__":
     for fn in (einordnung, beanspruchungsarten, feder_modell, spannung, normal_schub, abgesetzter_stab, kerbe, gummiband, gummiband_knoten,
                stoffgesetz, weitere_kennwerte, waermedehnung, kupferkabel, zusammenfassung,
-               aufgabe_5_1, aufgabe_5_2, aufgabe_5_3, aufgabe_5_4, aufgabe_5_5):
+               aufgabe_5_1, aufgabe_5_2, aufgabe_5_3, aufgabe_5_4, aufgabe_5_5, aufgabe_5_6,
+               aufgabe_5_7, aufgabe_5_8):
         print(fn())

@@ -1,0 +1,17 @@
+### Aufgabe 5.2 · Erwärmter Stab zwischen zwei Wänden
+
+![](../grafiken/spannung/aufgabe-5-2.svg){width=70%}
+
+Ein Stahlstab mit Kreisquerschnitt wird bei 20 °C spielfrei zwischen zwei starre Wände eingebaut und danach
+um $\Delta T$ erwärmt.
+
+a) Um wie viel würde sich der Stab verlängern, wenn er sich frei ausdehnen könnte?
+b) Welche Spannung entsteht im Stab, weil die Wände die Verlängerung verhindern?
+c) Mit welcher Kraft drückt der Stab gegen die Wände?
+d) Bei welcher Temperaturerhöhung erreicht die Spannung die Streckgrenze $R_e$?
+
+*Hinweis:* Die Wände geben nicht nach, die Länge des Stabes bleibt also gleich. Wärmedehnung und elastische
+Dehnung müssen sich aufheben.
+
+**Gegeben:** $l$ = 1 m, $d$ = 20 mm, $E$ = 210 000 N/mm², $\alpha_\mathrm{T}$ = 12 · 10⁻⁶ 1/K, $\Delta T$ = 50 K,
+$R_e$ = 235 N/mm²

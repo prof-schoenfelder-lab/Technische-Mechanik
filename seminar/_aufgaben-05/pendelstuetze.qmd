@@ -1,6 +1,6 @@
-### Aufgabe 5.4 · Starrer Balken auf einer Pendelstütze
+### Aufgabe 5.6 · Starrer Balken auf einer Pendelstütze
 
-![](../grafiken/spannung/aufgabe-5-4.svg){width=60%}
+![](../grafiken/spannung/aufgabe-5-6.svg){width=60%}
 
 Ein starrer Balken ist in $A$ gelenkig gelagert. Eine Pendelstütze $BC$ aus Stahl hält ihn im
 unbelasteten Zustand waagerecht.

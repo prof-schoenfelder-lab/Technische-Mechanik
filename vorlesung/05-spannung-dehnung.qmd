@@ -1,5 +1,5 @@
 ---
-title: "Spannung, Dehnung, Stoffgesetz"
+title: "Dehnung, Spannung, Stoffgesetz"
 subtitle: "Festigkeitslehre · Vorlesung 5"
 page-layout: full
 ---
@@ -7,7 +7,7 @@ page-layout: full
 ::: {.merke}
 **Worum geht es?** Bisher waren alle Körper starr. Die Statik hat uns die Kräfte geliefert, auch die inneren
 Kräfte, die Schnittgrößen. Jetzt fragen wir, was diese Kräfte im Bauteil **anrichten**: Wie hoch ist der Werkstoff
-beansprucht, und wie stark verformt er sich? Dazu brauchen wir drei Begriffe: **Spannung**, **Dehnung** und das
+beansprucht, und wie stark verformt er sich? Dazu brauchen wir drei Begriffe: **Dehnung**, **Spannung** und das
 **Stoffgesetz**, das beide verbindet. Den Schlüssel liefert die Feder aus Vorlesung 0.
 
 ::: {.content-visible when-format="html"}
@@ -107,7 +107,7 @@ Je nachdem, wie die Lasten angreifen, unterscheidet man:
 ::: {.schritt zeige="zug" dimmen="biegung torsion schub" zoom="0 0 10 10"}
 ### Heute: Zug und Druck
 
-Wir beginnen mit dem einfachsten Fall, dem **Stab unter Zug oder Druck**. An ihm lassen sich Spannung, Dehnung
+Wir beginnen mit dem einfachsten Fall, dem **Stab unter Zug oder Druck**. An ihm lassen sich Dehnung, Spannung
 und Stoffgesetz am klarsten zeigen. Biegung und Torsion folgen in eigenen Vorlesungen.
 :::
 
@@ -144,25 +144,174 @@ Woher diese Formel kommt, klären wir heute. Eines fällt sofort auf: $c$ hängt
 (Elastizitätsmodul $E$), sondern auch von der **Querschnittsfläche** $A$ und der **Länge** $l$.
 :::
 
-::: {.schritt zeige="feder stab parallel" dimmen="feder stab" zoom="40 20 10 10"}
-### Doppelte Fläche
-
-Zwei gleiche Federn **nebeneinander** teilen sich die Last. Für dieselbe Verschiebung $u$ braucht man die
-**doppelte Kraft** $2F$: Die Steifigkeit verdoppelt sich.
-
-Ein Stab mit doppelter Querschnittsfläche verhält sich genauso. Man kann sich vorstellen, dass er aus zwei
-Stäben nebeneinander besteht.
-:::
-
-::: {.schritt zeige="feder stab parallel reihe" dimmen="feder stab parallel" zoom="40 20 10 10"}
+::: {.schritt zeige="feder stab reihe" dimmen="feder stab" zoom="40 20 10 10"}
 ### Doppelte Länge
 
 Zwei gleiche Federn **hintereinander** tragen beide die volle Kraft $F$. Jede verlängert sich um $u$, zusammen
 um $2u$: Die Steifigkeit halbiert sich.
 
-Ein doppelt so langer Stab verhält sich genauso. Die Federsteifigkeit $c$ beschreibt also das **Bauteil**,
-nicht den **Werkstoff**. Um den Werkstoff zu beschreiben, müssen wir die Kraft **auf die Fläche** und die
-Verlängerung **auf die Länge** beziehen. Das führt auf **Spannung** und **Dehnung**.
+Ein doppelt so langer Stab verhält sich genauso. Man kann sich vorstellen, dass er aus zwei Stäben
+hintereinander besteht.
+:::
+
+::: {.schritt zeige="feder stab reihe parallel" dimmen="feder stab reihe" zoom="40 20 10 10"}
+### Doppelte Fläche
+
+Zwei gleiche Federn **nebeneinander** teilen sich die Last. Für dieselbe Verschiebung $u$ braucht man die
+**doppelte Kraft** $2F$: Die Steifigkeit verdoppelt sich. Ein Stab mit doppelter Querschnittsfläche verhält
+sich genauso.
+
+Die Federsteifigkeit $c$ beschreibt also das **Bauteil**, nicht den **Werkstoff**. Um den Werkstoff zu
+beschreiben, müssen wir die Verlängerung **auf die Länge** und die Kraft **auf die Fläche** beziehen. Das führt
+auf **Dehnung** und **Spannung**.
+:::
+
+::::
+
+## Dehnung
+
+:::: {.scrolly svg="../grafiken/spannung/gummiband.svg"}
+
+::: {.schritt zeige="lineal band0" zoom="40 30 10 10"}
+### Ein Gummiband am Lineal
+
+Ein Gummiband liegt an einem Lineal, das linke Ende ist bei 0 festgehalten. Auf dem Band sind Striche bei
+0, 2, 4, 6, 8 und 10 cm.
+
+Probieren Sie es selbst aus: Ein Gummiband, ein Lineal und ein Stift genügen.
+:::
+
+::: {.schritt zeige="lineal band0 band1 wege" dimmen="band0" zoom="40 30 10 10"}
+### Jeder Strich wandert
+
+Jetzt ziehen wir das rechte Ende von 10 auf 15 cm. Alle Striche wandern mit, aber **verschieden weit**:
+
+| Strich bei | neue Lage | Verschiebung $u$ |
+|:-:|:-:|:-:|
+| 0 cm | 0 cm | 0 |
+| 4 cm | 6 cm | 2 cm |
+| 10 cm | 15 cm | 5 cm |
+
+Die Verschiebung $u$ wächst **gleichmäßig** mit dem Abstand vom festen Ende.
+:::
+
+::: {.schritt zeige="lineal band0 band1 wege stuecke" dimmen="band0 band1 wege" zoom="40 30 10 10"}
+### Jedes Stück dehnt sich gleich
+
+Betrachten wir einzelne Stücke: Aus jedem 2-cm-Stück wird ein 3-cm-Stück, egal ob am Anfang oder am Ende des
+Bandes. Jedes Stück wird um **denselben Anteil** länger.
+
+Dieser Anteil ist die **Dehnung**:
+
+$$
+\begin{aligned}
+\varepsilon &= \frac{\Delta l}{l}\\[2pt]
+&= \frac{1\ \text{cm}}{2\ \text{cm}}\\[2pt]
+&= 0{,}5 \;\;(50\,\%)
+\end{aligned}
+$$
+
+Für das ganze Band gilt dasselbe: $5\ \text{cm} / 10\ \text{cm} = 0{,}5$. Die Dehnung ist **dimensionslos** und
+hängt nicht davon ab, wie lang das betrachtete Stück ist.
+:::
+
+::: {.schritt zeige="lineal band0 band1 u-gerade" dimmen="lineal band0 band1" zoom="40 30 10 10"}
+### Dehnung ist die Steigung von u
+
+Tragen wir die Verschiebung $u$ über der ursprünglichen Lage $x$ der Striche auf, ergibt sich eine **Gerade**.
+Ihre Steigung ist die Dehnung.
+
+Damit ist auch die **doppelte Länge** aus dem Federmodell erklärt: Gleiche Dehnung auf doppelter Länge ergibt
+die doppelte Verlängerung.
+
+Bei Stahl ist die Dehnung viel kleiner als beim Gummiband: Bauteile dehnen sich im Betrieb meist nur um etwa
+$0{,}1\,\%$, also um einen Millimeter auf einen Meter.
+:::
+
+::::
+
+:::: {.scrolly svg="../grafiken/spannung/gummiband-knoten.svg"}
+
+::: {.schritt zeige="lineal band0" zoom="40 30 10 10"}
+### Dünn und dick
+
+Jetzt verknoten wir ein **dünnes** und ein **dickes** Gummiband, jedes 5 cm lang, Striche im Abstand von 1 cm.
+Das ist ein **abgesetzter Stab** im Kleinen; er begegnet uns gleich bei der Spannung wieder.
+:::
+
+::: {.schritt zeige="lineal band0 band1 wege" dimmen="band0" zoom="40 30 10 10"}
+### Der dünne Teil gibt mehr nach
+
+Wir ziehen das Ende auf 13 cm. Beide Teile tragen **dieselbe Kraft**, aber im dünnen verteilt sie sich auf
+die kleinere Fläche, jedes Stück seines Querschnitts wird stärker belastet. Er dehnt sich stärker:
+
+- dünner Teil: von 5 auf 7 cm, $\varepsilon = 2/5 = 0{,}4$
+- dicker Teil: von 5 auf 6 cm, $\varepsilon = 1/5 = 0{,}2$
+
+Innerhalb jedes Teils ist die Dehnung wieder gleichmäßig.
+:::
+
+::: {.schritt zeige="lineal band0 band1 u-knick" dimmen="lineal band0 band1" zoom="40 30 10 10"}
+### Dehnung an einer Stelle
+
+Die Verschiebung $u(x)$ hat jetzt einen **Knick**: Im dünnen Teil steigt sie steiler. Die Dehnung an einer
+Stelle ist die **Steigung** von $u(x)$:
+
+$$
+\varepsilon(x) = \frac{\mathrm du}{\mathrm dx}
+$$
+
+Ist die Dehnung überall gleich, wird daraus wieder $\varepsilon = \Delta l / l$. Dieser einfache Fall genügt
+für fast alles in dieser Vorlesung.
+
+::: {.vertiefung titel="Ausführlicher: Herleitung von ε = du/dx"}
+Ein kleines Stück der Länge $\mathrm dx$ beginnt bei $x$ und endet bei $x + \mathrm dx$. Sein Anfang verschiebt
+sich um $u$, sein Ende um $u + \mathrm du$. Die neue Länge ist $\mathrm dx + \mathrm du$, die Verlängerung also
+$\mathrm du$. Bezogen auf die alte Länge:
+
+$$
+\varepsilon = \frac{\mathrm du}{\mathrm dx}
+$$
+
+Umgekehrt erhält man die Verschiebung durch Aufsummieren der Dehnungen: $u(x) = \int_0^x \varepsilon\,\mathrm d\bar x$.
+:::
+
+::: {.notebook titel="Ausprobieren: Gummiband am Lineal" src="../notebooks/gummiband/index.html"}
+Ziehen Sie das Ende weiter und beobachten Sie die Striche: Bleibt die Dehnung jedes Stücks gleich? Wie ändert
+sich das Bild, wenn ein Teil des Bandes dicker ist? Sagen Sie **vorher** voraus, welcher Teil sich stärker
+dehnt.
+:::
+:::
+
+::::
+
+:::: {.scrolly svg="../grafiken/spannung/waermedehnung.svg"}
+
+::: {.schritt zeige="stab warm" zoom="0 0 10 10"}
+### Dehnung ohne Kraft: Wärme
+
+Ein Stab kann sich auch **ohne Kraft** dehnen: Wird er um $\Delta T$ erwärmt, wird er länger. Diese
+**Wärmedehnung** ist proportional zur Temperaturänderung:
+
+$$
+\varepsilon_\mathrm{T} = \alpha_\mathrm{T}\,\Delta T
+$$
+
+Der **Wärmeausdehnungskoeffizient** $\alpha_\mathrm{T}$ beträgt für Stahl etwa $12 \cdot 10^{-6}$ 1/K, für Kupfer
+$17 \cdot 10^{-6}$ 1/K, für Aluminium $23 \cdot 10^{-6}$ 1/K. Ein 10 m langer Stahlträger wird bei 30 K
+Erwärmung also um 3,6 mm länger.
+
+Kann sich der Stab frei ausdehnen, braucht es dafür **keine Kraft**: Der Werkstoff wird nicht beansprucht.
+:::
+
+::: {.schritt zeige="stab kalt" zoom="0 0 10 10"}
+### Abkühlen
+
+Bei Abkühlung ist $\Delta T < 0$: Die Wärmedehnung ist **negativ**, der Stab wird kürzer, ebenfalls ohne
+Kraft.
+
+Wirken Kraft und Temperatur zusammen, **addieren** sich die Dehnungen. Wie das geht, zeigt das Beispiel am
+Ende, sobald wir das Stoffgesetz kennen.
 :::
 
 ::::
@@ -293,7 +442,8 @@ $$
 $$
 
 Im dünnen Teil ist sie **doppelt so groß** wie im dicken. Der dünne Teil ist höher beansprucht; dort würde der
-Stab zuerst versagen.
+Stab zuerst versagen. Das erklärt auch das verknotete Gummiband: Der dünne Teil hat die größere Spannung und
+dehnt sich deshalb stärker.
 
 ::: {.vertiefung titel="Ausführlicher: Wo gilt σ = N/A? (Prinzip von St. Venant)"}
 Die gleichmäßige Verteilung $\sigma = N/A$ gilt in **genügend großem Abstand** von der Stelle, an der die Last
@@ -340,154 +490,6 @@ bezieht.
 
 ::::
 
-## Dehnung
-
-:::: {.scrolly svg="../grafiken/spannung/gummiband.svg"}
-
-::: {.schritt zeige="lineal band0" zoom="40 30 10 10"}
-### Ein Gummiband am Lineal
-
-Ein Gummiband liegt an einem Lineal, das linke Ende ist bei 0 festgehalten. Auf dem Band sind Striche bei
-0, 2, 4, 6, 8 und 10 cm.
-
-Probieren Sie es selbst aus: Ein Gummiband, ein Lineal und ein Stift genügen.
-:::
-
-::: {.schritt zeige="lineal band0 band1 wege" dimmen="band0" zoom="40 30 10 10"}
-### Jeder Strich wandert
-
-Jetzt ziehen wir das rechte Ende von 10 auf 15 cm. Alle Striche wandern mit, aber **verschieden weit**:
-
-| Strich bei | neue Lage | Verschiebung $u$ |
-|:-:|:-:|:-:|
-| 0 cm | 0 cm | 0 |
-| 4 cm | 6 cm | 2 cm |
-| 10 cm | 15 cm | 5 cm |
-
-Die Verschiebung $u$ wächst **gleichmäßig** mit dem Abstand vom festen Ende.
-:::
-
-::: {.schritt zeige="lineal band0 band1 wege stuecke" dimmen="band0 band1 wege" zoom="40 30 10 10"}
-### Jedes Stück dehnt sich gleich
-
-Betrachten wir einzelne Stücke: Aus jedem 2-cm-Stück wird ein 3-cm-Stück, egal ob am Anfang oder am Ende des
-Bandes. Jedes Stück wird um **denselben Anteil** länger.
-
-Dieser Anteil ist die **Dehnung**:
-
-$$
-\begin{aligned}
-\varepsilon &= \frac{\Delta l}{l}\\[2pt]
-&= \frac{1\ \text{cm}}{2\ \text{cm}}\\[2pt]
-&= 0{,}5 \;\;(50\,\%)
-\end{aligned}
-$$
-
-Für das ganze Band gilt dasselbe: $5\ \text{cm} / 10\ \text{cm} = 0{,}5$. Die Dehnung ist **dimensionslos** und
-hängt nicht davon ab, wie lang das betrachtete Stück ist.
-:::
-
-::: {.schritt zeige="lineal band0 band1 u-gerade" dimmen="lineal band0 band1" zoom="40 30 10 10"}
-### Dehnung ist die Steigung von u
-
-Tragen wir die Verschiebung $u$ über der ursprünglichen Lage $x$ der Striche auf, ergibt sich eine **Gerade**.
-Ihre Steigung ist die Dehnung.
-
-Damit ist auch die **doppelte Länge** aus dem Federmodell erklärt: Gleiche Dehnung auf doppelter Länge ergibt
-die doppelte Verlängerung.
-
-Bei Stahl ist die Dehnung viel kleiner als beim Gummiband: Bauteile dehnen sich im Betrieb meist nur um etwa
-$0{,}1\,\%$, also um einen Millimeter auf einen Meter.
-:::
-
-::::
-
-:::: {.scrolly svg="../grafiken/spannung/gummiband-knoten.svg"}
-
-::: {.schritt zeige="lineal band0" zoom="40 30 10 10"}
-### Dünn und dick
-
-Jetzt verknoten wir ein **dünnes** und ein **dickes** Gummiband, jedes 5 cm lang, Striche im Abstand von 1 cm.
-Das ist dasselbe wie der abgesetzte Stab von oben.
-:::
-
-::: {.schritt zeige="lineal band0 band1 wege" dimmen="band0" zoom="40 30 10 10"}
-### Der dünne Teil gibt mehr nach
-
-Wir ziehen das Ende auf 13 cm. Beide Teile tragen **dieselbe Kraft**, aber der dünne hat die kleinere Fläche
-und damit die **größere Spannung**. Er dehnt sich stärker:
-
-- dünner Teil: von 5 auf 7 cm, $\varepsilon = 2/5 = 0{,}4$
-- dicker Teil: von 5 auf 6 cm, $\varepsilon = 1/5 = 0{,}2$
-
-Innerhalb jedes Teils ist die Dehnung wieder gleichmäßig.
-:::
-
-::: {.schritt zeige="lineal band0 band1 u-knick" dimmen="lineal band0 band1" zoom="40 30 10 10"}
-### Dehnung an einer Stelle
-
-Die Verschiebung $u(x)$ hat jetzt einen **Knick**: Im dünnen Teil steigt sie steiler. Die Dehnung an einer
-Stelle ist die **Steigung** von $u(x)$:
-
-$$
-\varepsilon(x) = \frac{\mathrm du}{\mathrm dx}
-$$
-
-Ist die Dehnung überall gleich, wird daraus wieder $\varepsilon = \Delta l / l$. Dieser einfache Fall genügt
-für fast alles in dieser Vorlesung.
-
-::: {.vertiefung titel="Ausführlicher: Herleitung von ε = du/dx"}
-Ein kleines Stück der Länge $\mathrm dx$ beginnt bei $x$ und endet bei $x + \mathrm dx$. Sein Anfang verschiebt
-sich um $u$, sein Ende um $u + \mathrm du$. Die neue Länge ist $\mathrm dx + \mathrm du$, die Verlängerung also
-$\mathrm du$. Bezogen auf die alte Länge:
-
-$$
-\varepsilon = \frac{\mathrm du}{\mathrm dx}
-$$
-
-Umgekehrt erhält man die Verschiebung durch Aufsummieren der Dehnungen: $u(x) = \int_0^x \varepsilon\,\mathrm d\bar x$.
-:::
-
-::: {.notebook titel="Ausprobieren: Gummiband am Lineal" src="../notebooks/gummiband/index.html"}
-Ziehen Sie das Ende weiter und beobachten Sie die Striche: Bleibt die Dehnung jedes Stücks gleich? Wie ändert
-sich das Bild, wenn ein Teil des Bandes dicker ist? Sagen Sie **vorher** voraus, welcher Teil sich stärker
-dehnt.
-:::
-:::
-
-::::
-
-:::: {.scrolly svg="../grafiken/spannung/waermedehnung.svg"}
-
-::: {.schritt zeige="stab warm" zoom="0 0 10 10"}
-### Dehnung ohne Kraft: Wärme
-
-Ein Stab kann sich auch **ohne Kraft** dehnen: Wird er um $\Delta T$ erwärmt, wird er länger. Diese
-**Wärmedehnung** ist proportional zur Temperaturänderung:
-
-$$
-\varepsilon_\mathrm{T} = \alpha_\mathrm{T}\,\Delta T
-$$
-
-Der **Wärmeausdehnungskoeffizient** $\alpha_\mathrm{T}$ beträgt für Stahl etwa $12 \cdot 10^{-6}$ 1/K, für Kupfer
-$17 \cdot 10^{-6}$ 1/K, für Aluminium $23 \cdot 10^{-6}$ 1/K. Ein 10 m langer Stahlträger wird bei 30 K
-Erwärmung also um 3,6 mm länger.
-
-Kann sich der Stab frei ausdehnen, entsteht dabei **keine Spannung**.
-:::
-
-::: {.schritt zeige="stab kalt" zoom="0 0 10 10"}
-### Abkühlen
-
-Bei Abkühlung ist $\Delta T < 0$: Die Wärmedehnung ist **negativ**, der Stab wird kürzer, ebenfalls ohne
-Spannung.
-
-Wirken Kraft und Temperatur zusammen, **addieren** sich die Dehnungen. Wie das geht, zeigt das Beispiel am
-Ende, sobald wir das Stoffgesetz kennen.
-:::
-
-::::
-
 ## Stoffgesetz
 
 :::: {.scrolly svg="../grafiken/spannung/stoffgesetz.svg"}
@@ -505,11 +507,12 @@ Die Kennlinie ist eine Gerade, ihre Steigung ist die Federsteifigkeit $c$. Wir w
 von Fläche und Länge des Bauteils ab, nicht nur vom Werkstoff.
 :::
 
-::: {.schritt zeige="feder achsen-se linie-se" dimmen="feder" zoom="0 0 10 10"}
+::: {.schritt zeige="probe achsen-se linie-se" zoom="0 0 10 10"}
 ### Von F und u zu σ und ε
 
-Teilen wir die Kraft durch die Fläche und die Verlängerung durch die Länge, so wird aus $F$ die Spannung
-$\sigma$ und aus $u$ die Dehnung $\varepsilon$. Die Gerade bleibt eine Gerade:
+Statt der Feder betrachten wir jetzt einen **Zugstab**. Teilen wir die Kraft durch die Querschnittsfläche und die
+Verlängerung durch die Länge, so wird aus $F$ die Spannung $\sigma$ und aus $u$ die Dehnung $\varepsilon$.
+Die Gerade bleibt eine Gerade:
 
 $$
 \sigma = E\,\varepsilon
@@ -519,7 +522,7 @@ Das ist das **Hookesche Gesetz** (Robert Hooke, 1678), das **Stoffgesetz** diese
 $E$ heißt **Elastizitätsmodul**, Einheit N/mm². Anders als $c$ hängt $E$ **nur vom Werkstoff** ab.
 :::
 
-::: {.schritt zeige="probe achsen-se linie-se" dimmen="linie-se" zoom="0 0 10 10"}
+::: {.schritt zeige="probe achsen-se linie-se" zoom="0 0 10 10"}
 ### Gemessen im Zugversuch
 
 Den Zusammenhang misst man im **Zugversuch**: Eine genormte Probe mit dem Querschnitt $A_0$ wird langsam
@@ -588,28 +591,32 @@ Ein 1 m langer Stab wird also höchstens etwa 1 mm länger, dann beginnt er zu f
 Annahme (B).
 :::
 
-::: {.schritt zeige="feder achsen-se materialien" dimmen="achsen-se materialien" zoom="0 0 10 10"}
+::: {.schritt zeige="stab-kreis achsen-se materialien" zoom="0 0 10 10"}
 ### Der Kreis schließt sich
 
-Jetzt können wir die Federsteifigkeit des Stabes herleiten. Wir beginnen mit der Normalkraft, setzen das
-Hookesche Gesetz ein und dann die Dehnung $\varepsilon = \Delta l / l$:
+Jetzt können wir die Federsteifigkeit des Stabes herleiten. Ein Zugstab (Länge $l_0$, Fläche $A$, Werkstoff $E$)
+ist oben fest gelagert und wird mit der Kraft $F$ gezogen. Er verlängert sich um $\Delta l$. Die Normalkraft
+ist im ganzen Stab gleich $F$, die Spannung also $\sigma = F/A$, die Dehnung $\varepsilon = \Delta l / l_0$.
+
+Wir beginnen mit der Kraft und setzen Spannung, Hookesches Gesetz und Dehnung ein:
 
 $$
 \begin{aligned}
-N &= \sigma\,A\\[2pt]
+F &= \sigma\,A\\[2pt]
 &= E\,\varepsilon\,A\\[2pt]
-&= \frac{E\,A}{l}\,\Delta l
+&= \frac{E\,A}{l_0}\,\Delta l
 \end{aligned}
 $$
 
-Das ist das Federgesetz $F = c\,u$ mit $c = E\,A/l$. Umgestellt nach der Verlängerung:
+Mit $\Delta l = u$ ist das das Federgesetz $F = c\,u$ mit $c = E\,A/l_0$. Umgestellt nach der Verlängerung
+ergibt sich die **„FLEA-Formel“**:
 
 $$
-\Delta l = \frac{N\,l}{E\,A}
+\Delta l = \frac{F\,l_0}{E\,A}
 $$
 
-Die Feder aus Vorlesung 0 besteht also aus drei Teilen: der **Spannung** (Kraft je Fläche), der
-**Dehnung** (Verlängerung je Länge) und dem **Stoffgesetz** dazwischen. Nur $E$ beschreibt den Werkstoff.
+Die Feder aus Vorlesung 0 besteht also aus drei Teilen: der **Dehnung** (Verlängerung je Länge), der
+**Spannung** (Kraft je Fläche) und dem **Stoffgesetz** dazwischen. Nur $E$ beschreibt den Werkstoff.
 :::
 
 ::::
@@ -769,13 +776,13 @@ reicht nicht, man braucht zusätzlich die Verformung. Das ist Thema einer späte
 :::: {.scrolly svg="../grafiken/spannung/zusammenfassung.svg"}
 
 ::: {.schritt zeige="k-feder k-spannung k-dehnung" zoom="0 0 10 10"}
-### Spannung und Dehnung
+### Dehnung und Spannung
 
-Ein Stab ist eine **Feder**. Damit der Werkstoff unabhängig von Fläche und Länge beschrieben werden kann,
+Ein Stab ist eine **Feder**. Damit der Werkstoff unabhängig von Länge und Fläche beschrieben werden kann,
 bezieht man
 
-- die Kraft auf die Fläche: **Spannung** $\sigma = N/A$ (viele kleine Federn im Querschnitt),
-- die Verlängerung auf die Länge: **Dehnung** $\varepsilon = \Delta l / l$ (Gummiband am Lineal).
+- die Verlängerung auf die Länge: **Dehnung** $\varepsilon = \Delta l / l$ (Gummiband am Lineal),
+- die Kraft auf die Fläche: **Spannung** $\sigma = N/A$ (viele kleine Federn im Querschnitt).
 :::
 
 ::: {.schritt zeige="k-feder k-spannung k-dehnung k-hooke k-weitere k-laenge" dimmen="k-feder k-spannung k-dehnung" zoom="0 0 10 10"}
@@ -807,8 +814,8 @@ Der Rechenweg ist immer derselbe:
 ::: {.merke}
 | Größe | Formel | Einheit |
 |:--|:--|:--|
-| Spannung | $\sigma = N/A$ | N/mm² = MPa |
 | Dehnung | $\varepsilon = \Delta l / l$, allgemein $\varepsilon = \mathrm du/\mathrm dx$ | – (oft in %) |
+| Spannung | $\sigma = N/A$ | N/mm² = MPa |
 | Hookesches Gesetz | $\sigma = E\,\varepsilon$ | $E$ in N/mm² |
 | Querkontraktion | $\varepsilon_q = -\nu\,\varepsilon$ | – |
 | Schub | $\tau = G\,\gamma$, $G = E/(2(1+\nu))$ | $G$ in N/mm² |
@@ -819,7 +826,7 @@ Der Rechenweg ist immer derselbe:
 Kennwerte Stahl: $E = 210\,000$ N/mm², $\nu = 0{,}3$, $G \approx 81\,000$ N/mm², $\alpha_\mathrm{T} \approx 12 \cdot 10^{-6}$ 1/K.
 :::
 
-**Weiter:** [Aufgaben zu Spannung, Dehnung, Stoffgesetz](../seminar/05-spannung-dehnung.qmd)
+**Weiter:** [Aufgaben zu Dehnung, Spannung, Stoffgesetz](../seminar/05-spannung-dehnung.qmd)
 
 ::: {.small .text-muted}
 Literatur: Gross/Hauger/Schröder/Wall, Technische Mechanik 2, Kap. 1 · Dankert/Dankert, Technische Mechanik,

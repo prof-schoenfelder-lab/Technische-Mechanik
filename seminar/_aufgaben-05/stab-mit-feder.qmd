@@ -1,0 +1,17 @@
+### Aufgabe 5.8 · Erwärmter Stab an einer Feder
+
+![](../grafiken/spannung/aufgabe-5-8.svg){width=60%}
+
+Ein Aluminiumstab ist links fest eingespannt und stützt sich rechts über eine Feder mit der Steifigkeit $c$
+an einer Wand ab. Bei Raumtemperatur ist die Feder entspannt. Dann wird der Stab um $\Delta T$ erwärmt.
+
+a) Um wie viel würde sich der Stab ohne Feder verlängern?
+b) Wie groß ist die Kraft in Stab und Feder, und welche Spannung herrscht im Stab?
+c) Um wie viel verschiebt sich das rechte Stabende?
+d) Was ergibt sich für eine sehr weiche Feder ($c \to 0$) und für eine sehr steife Feder ($c \to \infty$)?
+
+*Hinweis:* Das Stabende verschiebt sich genau so weit, wie die Feder zusammengedrückt wird. Die Verschiebung
+setzt sich aus der Wärmedehnung und der elastischen Verkürzung des Stabes durch die Federkraft zusammen.
+
+**Gegeben:** $l$ = 500 mm, $A$ = 200 mm², $E$ = 70 000 N/mm², $\alpha_\mathrm{T}$ = 23 · 10⁻⁶ 1/K, $\Delta T$ = 60 K,
+$c$ = 10 kN/mm
