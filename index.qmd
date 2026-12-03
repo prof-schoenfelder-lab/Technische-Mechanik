@@ -10,9 +10,9 @@ Willkommen! Diese Seite begleitet Vorlesung und Seminar.
 - **Seminar**: Die Aufgaben lösen Sie **von Hand auf Papier** (PDF zum Ausdrucken).
   Ihre Ergebnisse prüfen Sie anschließend mit den interaktiven Notebooks.
 
-## Semesterplan
+## Themen
 
-| Woche | Thema | Vorlesung | Seminar |
+| Nr. | Thema | Vorlesung | Seminar |
 |:-:|:--|:-:|:-:|
 | 0 | **Mathematische Werkzeuge** (Einführung, mit Übungen) | [Vorlesung](vorlesung/00-mathematik.qmd) | – |
 | 1 | **Kräfte, Momente, Gleichgewicht** | [Vorlesung](vorlesung/01-grundlagen.qmd) | [Seminar](seminar/01-grundlagen.qmd) |
@@ -20,15 +20,10 @@ Willkommen! Diese Seite begleitet Vorlesung und Seminar.
 | 3 | **Übung: Gleichgewicht** (Aufgaben mit Lösungsweg) | [Vorlesung](vorlesung/03-gleichgewicht.qmd) | – |
 | 4 | **Schnittgrößen** | [Vorlesung](vorlesung/04-schnittgroessen.qmd) | [Seminar](seminar/04-schnittgroessen.qmd) |
 | 5 | **Dehnung, Spannung, Stoffgesetz** | [Vorlesung](vorlesung/05-spannung-dehnung.qmd) | [Seminar](seminar/05-spannung-dehnung.qmd) |
-| 6 | Stoffgesetz, Zugversuch | – | – |
-| 7 | Zug und Druck, statisch unbestimmte Stabsysteme | – | – |
-| 8 | Flächenmomente | – | – |
-| 9 | Torsion | – | – |
-| 10 | Gerade Biegung | – | – |
-| 11 | Schiefe Biegung, Biegung mit Längskraft | – | – |
-| 12 | Zusammengesetzte Beanspruchung, Festigkeitshypothesen | – | – |
-| 13 | Knickung | – | – |
-| 14 | Wiederholung und Prüfungsvorbereitung | – | – |
+| 6 | Statisch unbestimmte Stabsysteme | – | – |
+| 7 | Schwerpunkt und Flächenmomente | – | – |
+| 8 | Gerade Biegung | – | – |
+| 9 | Zusammengesetzte Beanspruchung und Festigkeitshypothesen | – | – |
 
 : Weitere Kapitel folgen. {.striped}
 
