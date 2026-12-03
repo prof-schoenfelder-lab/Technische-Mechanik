@@ -1,6 +1,6 @@
-### Aufgabe 5.2 · Erwärmter Stab zwischen zwei Wänden
+### Aufgabe 6.? · Erwärmter Stab zwischen zwei Wänden
 
-![](../grafiken/spannung/aufgabe-5-2.svg){width=70%}
+![](../grafiken/spannung/aufgabe-stab-zwischen-waenden.svg){width=70%}
 
 Ein Stahlstab mit Kreisquerschnitt wird bei 20 °C spielfrei zwischen zwei starre Wände eingebaut und danach
 um $\Delta T$ erwärmt.

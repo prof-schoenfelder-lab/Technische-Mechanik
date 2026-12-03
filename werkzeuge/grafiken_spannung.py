@@ -814,9 +814,9 @@ def stab_gelenkig(x1, y1, x2, y2, dicke=5):
     return gruppe([balken(x1, y1, x2, y2, dicke=dicke), kreis(x1, y1, 3.6), kreis(x2, y2, 3.6)])
 
 
-# 5.3  Zugversuch: Probe mit Messlänge und Durchmesser (Götz 2.1.1)
-def aufgabe_5_3():
-    abb, e = _aufgabe("Aufgabe 5.3", 600, 180)
+# 5.2  Zugversuch: Probe mit Messlänge und Durchmesser (Götz 2.1.1)
+def aufgabe_5_2():
+    abb, e = _aufgabe("Aufgabe 5.2", 600, 180)
     x0, x1, y, d = 90, 510, 85, 40
     e.append(stab(x0, x1, y, d))
     for xm in (150, 450):
@@ -825,13 +825,13 @@ def aufgabe_5_3():
     e.append(kraft(x1, y, 0, "F", laenge=50, ziehend=True, label_seite=1))
     e.append(mass(150, y - d / 2, 450, y - d / 2, "l_0", abstand=24))
     e.append(mass(300, y - d / 2, 300, y + d / 2, "d_0", abstand=-44, hilfslinien=False))
-    return abb.speichern(ZIEL / "aufgabe-5-3.svg")
+    return abb.speichern(ZIEL / "aufgabe-5-2.svg")
 
 
-# 5.4  Körper an zwei schrägen Stäben (Götz 2.2.2)
-def aufgabe_5_4():
+# 5.3  Körper an zwei schrägen Stäben (Götz 2.2.2)
+def aufgabe_5_3():
     from grafiken_grundlagen import deckenlager
-    abb, e = _aufgabe("Aufgabe 5.4", 520, 375)
+    abb, e = _aufgabe("Aufgabe 5.3", 520, 375)
     yd, a = 60, 180
     w = a / math.tan(math.radians(60))
     xm = 260
@@ -847,12 +847,12 @@ def aufgabe_5_4():
     e.append(kraft(K[0], K[1] + 54, -90, "F_G", laenge=46, ziehend=True, label_seite=-1))
     e.append(mass(xm + w, yd, xm + w, K[1], "a", abstand=50))
     e.append(text(xm - w / 2 - 18, yd + a / 2, "d", GRUEN, 17, anker="end"))
-    return abb.speichern(ZIEL / "aufgabe-5-4.svg")
+    return abb.speichern(ZIEL / "aufgabe-5-3.svg")
 
 
-# 5.5  Abgesetzte Welle mit zwei Zugkräften
-def aufgabe_5_5():
-    abb, e = _aufgabe("Aufgabe 5.5", 640, 230)
+# 5.4  Abgesetzte Welle mit zwei Zugkräften
+def aufgabe_5_4():
+    abb, e = _aufgabe("Aufgabe 5.4", 640, 230)
     x0, xm, x1, y = 70, 340, 520, 95
     h1, h2 = 60, 36
     e.append(einspannung(x0, y, 90, "links"))
@@ -865,14 +865,14 @@ def aufgabe_5_5():
     e.append(mass(xm, y + h1 / 2, x1, y + h1 / 2, "l_2", abstand=-34))
     e.append(text((x0 + xm) / 2, y, "d_1", GRUEN, 17))
     e.append(text((xm + x1) / 2 + 40, y, "d_2", GRUEN, 17))
-    return abb.speichern(ZIEL / "aufgabe-5-5.svg")
+    return abb.speichern(ZIEL / "aufgabe-5-4.svg")
 
 
-# 5.6  Starrer Balken am Festlager, von einer Pendelstütze waagerecht gehalten
-def aufgabe_5_6():
-    abb, e = _aufgabe("Aufgabe 5.6", 560, 460)
+# 5.5  Starrer Balken am Festlager, von einer Pendelstütze waagerecht gehalten
+def aufgabe_5_5():
+    abb, e = _aufgabe("Aufgabe 5.5", 560, 460)
     xA, xF, xB, y, yb = 80, 380, 480, 140, 380
-    t = 10                                                             # halbe Balkendicke (wie Aufgabe 5.7)
+    t = 10                                                             # halbe Balkendicke (wie Aufgabe 5.6)
     e.append(balken(xA, y, xB, y, dicke=2 * t))
     e.append(festlager(xA, y + t, label="A", label_pos=(-22, 8)))
     e.append(stab_gelenkig(xB, y + t, xB, yb))
@@ -885,12 +885,12 @@ def aufgabe_5_6():
     e.append(text(xB - 14, (y + yb) / 2, "d", GRUEN, 17, anker="end"))
     e.append(linie(xA + 128, y + 4, xA + 104, y + 38, "#444444", STRICH["duenn"]))   # Hinweisstrich auf den Balken
     e.append(hinweis(xA + 104, y + 48, "starr", anker="end"))
-    return abb.speichern(ZIEL / "aufgabe-5-6.svg")
+    return abb.speichern(ZIEL / "aufgabe-5-5.svg")
 
 
-# 5.7  Starrer Balken an zwei unterschiedlich langen Seilen, ohne Führung
-def aufgabe_5_7():
-    abb, e = _aufgabe("Aufgabe 5.7", 560, 450)
+# 5.6  Starrer Balken an zwei unterschiedlich langen Seilen, ohne Führung
+def aufgabe_5_6():
+    abb, e = _aufgabe("Aufgabe 5.6", 560, 450)
     x1, x2, y1d, y2d, yb = 130, 430, 45, 195, 345
     e.append(_decke(x1, y1d, 80))
     e.append(_decke(x2, y2d, 80))
@@ -907,7 +907,7 @@ def aufgabe_5_7():
     e.append(mass(x1, yb + 14, (x1 + x2) / 2, yb + 14, "b/2", abstand=-30))
     e.append(mass((x1 + x2) / 2, yb + 14, x2, yb + 14, "b/2", abstand=-30))
     e.append(hinweis((x1 + x2) / 2 + 30, yb + 4, "starr", groesse=13))
-    return abb.speichern(ZIEL / "aufgabe-5-7.svg")
+    return abb.speichern(ZIEL / "aufgabe-5-6.svg")
 
 
 # 5.1  Abgesetzte Welle mit einer Zugkraft am Ende
@@ -926,9 +926,9 @@ def aufgabe_5_1():
     return abb.speichern(ZIEL / "aufgabe-5-1.svg")
 
 
-# 5.2  Stab zwischen zwei starren Wänden, erwärmt
-def aufgabe_5_2():
-    abb, e = _aufgabe("Aufgabe 5.2", 600, 200)
+# Stab zwischen Wänden (Vorlage Vorlesung 6)  Stab zwischen zwei starren Wänden, erwärmt
+def aufgabe_stab_zwischen_waenden():
+    abb, e = _aufgabe("Aufgabe Stab zwischen Wänden (Vorlage Vorlesung 6)", 600, 200)
     x0, x1, y, h = 90, 500, 80, 30
     e.append(einspannung(x0, y, 80, "links"))
     e.append(einspannung(x1, y, 80, "rechts"))
@@ -936,12 +936,12 @@ def aufgabe_5_2():
     e.append(text((x0 + x1) / 2, y, "[Δ]T", SCHWARZ, 18))
     e.append(text(x0 + 70, y, "d", GRUEN, 17))
     e.append(mass(x0, y + h / 2, x1, y + h / 2, "l", abstand=-34))
-    return abb.speichern(ZIEL / "aufgabe-5-2.svg")
+    return abb.speichern(ZIEL / "aufgabe-stab-zwischen-waenden.svg")
 
 
-# 5.8  Stab, an einem Ende fest, am anderen über eine Feder an der Wand; erwärmt
-def aufgabe_5_8():
-    abb, e = _aufgabe("Aufgabe 5.8", 620, 210)
+# Stab mit Feder (Vorlage Vorlesung 6)  Stab, an einem Ende fest, am anderen über eine Feder an der Wand; erwärmt
+def aufgabe_stab_mit_feder():
+    abb, e = _aufgabe("Aufgabe Stab mit Feder (Vorlage Vorlesung 6)", 620, 210)
     x0, xs, xw, y, h = 70, 400, 540, 85, 30
     e.append(einspannung(x0, y, 80, "links"))
     e.append(einspannung(xw, y, 80, "rechts"))
@@ -952,12 +952,12 @@ def aufgabe_5_8():
     e.append(text((x0 + xs) / 2, y - h / 2 - 16, "E, A, α_T", GRUEN, 16))
     e.append(text((xs + xw) / 2 + 4, y - 30, "c", GRUEN, 18))
     e.append(mass(x0, y + h / 2, xs, y + h / 2, "l", abstand=-34))
-    return abb.speichern(ZIEL / "aufgabe-5-8.svg")
+    return abb.speichern(ZIEL / "aufgabe-stab-mit-feder.svg")
 
 
 if __name__ == "__main__":
     for fn in (einordnung, beanspruchungsarten, feder_modell, spannung, normal_schub, abgesetzter_stab, kerbe, gummiband, gummiband_knoten,
                stoffgesetz, weitere_kennwerte, waermedehnung, kupferkabel, zusammenfassung,
-               aufgabe_5_1, aufgabe_5_2, aufgabe_5_3, aufgabe_5_4, aufgabe_5_5, aufgabe_5_6,
-               aufgabe_5_7, aufgabe_5_8):
+               aufgabe_5_1, aufgabe_stab_zwischen_waenden, aufgabe_5_2, aufgabe_5_3, aufgabe_5_4, aufgabe_5_5,
+               aufgabe_5_6, aufgabe_stab_mit_feder):
         print(fn())

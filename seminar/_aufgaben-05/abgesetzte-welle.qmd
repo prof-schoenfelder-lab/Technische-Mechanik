@@ -1,6 +1,6 @@
-### Aufgabe 5.5 · Abgesetzte Welle mit zwei Kräften
+### Aufgabe 5.4 · Abgesetzte Welle mit zwei Kräften
 
-![](../grafiken/spannung/aufgabe-5-5.svg){width=75%}
+![](../grafiken/spannung/aufgabe-5-4.svg){width=75%}
 
 Eine abgesetzte Stahlwelle ist links fest eingespannt. Am Absatz wird die Kraft $F_1$ nach links eingeleitet
 (ringförmig verteilt, Resultierende in der Wellenachse), am rechten Ende zieht $F_2$ nach rechts.

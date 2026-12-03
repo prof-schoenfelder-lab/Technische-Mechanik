@@ -37,25 +37,19 @@ Spannung $\sigma = N/A$, Dehnung $\varepsilon = \sigma/E$, Längenänderung $\De
 
 {{< include _aufgaben-05/welle-eine-kraft.qmd >}}
 
-{{< include _aufgaben-05/stab-zwischen-waenden.qmd >}}
+{{< include _aufgaben-05/zugversuch.qmd >}}
 
 {{< pagebreak >}}
-
-{{< include _aufgaben-05/zugversuch.qmd >}}
 
 {{< include _aufgaben-05/zwei-staebe.qmd >}}
 
-{{< pagebreak >}}
-
 {{< include _aufgaben-05/abgesetzte-welle.qmd >}}
+
+{{< pagebreak >}}
 
 {{< include _aufgaben-05/pendelstuetze.qmd >}}
 
-{{< pagebreak >}}
-
 {{< include _aufgaben-05/zwei-seile.qmd >}}
-
-{{< include _aufgaben-05/stab-mit-feder.qmd >}}
 
 ::: {.content-visible when-format="html"}
 
@@ -71,25 +65,19 @@ d) $\Delta l_1 = 0{,}943$ mm, $\Delta l_2 = 1{,}592$ mm, zusammen $\Delta l = 2{
 
 ::: {.callout-tip collapse="true"}
 ## Aufgabe 5.2
-a) $\Delta l_\mathrm{T} = 0{,}60$ mm · b) $\sigma = -E\,\alpha_\mathrm{T}\,\Delta T = -126$ N/mm² (Druck) ·
-c) $39{,}6$ kN · d) $\Delta T = 93{,}3$ K
-:::
-
-::: {.callout-tip collapse="true"}
-## Aufgabe 5.3
 $\sigma = 181{,}3$ N/mm², $\varepsilon = 2{,}552 \cdot 10^{-3}$, $\varepsilon_q = -8{,}996 \cdot 10^{-4}$
 
 a) $E = 71\,034$ N/mm² · b) $\nu = 0{,}352$ · c) $G = 26\,261$ N/mm² · d) eine Aluminiumlegierung
 :::
 
 ::: {.callout-tip collapse="true"}
-## Aufgabe 5.4
+## Aufgabe 5.3
 a) Stabkraft $S = 3464$ N (Zug), $\sigma = 122{,}5$ N/mm² · b) $\Delta l = 1{,}01$ mm (Stablänge 1732 mm) ·
 c) $\Delta h = 1{,}17$ mm
 :::
 
 ::: {.callout-tip collapse="true"}
-## Aufgabe 5.5
+## Aufgabe 5.4
 a) $N_1 = -10$ kN (Druck), $N_2 = 10$ kN · b) $\sigma_1 = -31{,}8$ N/mm², $\sigma_2 = 88{,}4$ N/mm²
 
 c) $\varepsilon_1 = -1{,}52 \cdot 10^{-4}$, $\varepsilon_2 = 4{,}21 \cdot 10^{-4}$; $\Delta l_1 = -0{,}045$ mm,
@@ -99,7 +87,7 @@ d) $0{,}039$ mm nach rechts · e) $F_1 = 28{,}5$ kN
 :::
 
 ::: {.callout-tip collapse="true"}
-## Aufgabe 5.6
+## Aufgabe 5.5
 a) $F_{AH} = 0$, $F_{AV} = 6$ kN, Stützkraft $18$ kN (Druck) · b) $\sigma = -89{,}5$ N/mm²,
 $\varepsilon = -4{,}26 \cdot 10^{-4}$ · c) Verkürzung $0{,}512$ mm
 
@@ -107,7 +95,7 @@ d) $\varphi = 2{,}56 \cdot 10^{-4}$ rad $= 0{,}015°$, Absenkung des Lastangriff
 :::
 
 ::: {.callout-tip collapse="true"}
-## Aufgabe 5.7
+## Aufgabe 5.6
 a) $S_1 = S_2 = 4$ kN, $\sigma_1 = 111{,}1$ N/mm², $\sigma_2 = 166{,}7$ N/mm²
 
 b) $\Delta L_1 = 0{,}317$ mm, $\Delta L_2 = 0{,}238$ mm, Mitte $0{,}278$ mm,
@@ -116,14 +104,6 @@ $\varphi = 1{,}32 \cdot 10^{-4}$ rad $= 0{,}0076°$ (Seite 1 tiefer)
 c) $L_1 \le 567$ mm, $L_2 \le 378$ mm · d) $L_1 = 450$ mm
 :::
 
-::: {.callout-tip collapse="true"}
-## Aufgabe 5.8
-a) $\Delta l_\mathrm{T} = 0{,}69$ mm · b) $F = 5{,}08$ kN (Druck), $\sigma = -25{,}4$ N/mm² ·
-c) $u = 0{,}508$ mm nach rechts
-
-d) $c \to 0$: $F \to 0$, $u \to 0{,}69$ mm (freie Wärmedehnung) · $c \to \infty$: $F \to 19{,}3$ kN,
-$\sigma \to -96{,}6$ N/mm², $u \to 0$ (wie zwischen zwei Wänden)
-:::
 :::
 
 ::: {.content-visible when-format="typst"}

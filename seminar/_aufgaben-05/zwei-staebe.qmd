@@ -1,6 +1,6 @@
-### Aufgabe 5.4 · Last an zwei Stäben
+### Aufgabe 5.3 · Last an zwei Stäben
 
-![](../grafiken/spannung/aufgabe-5-4.svg){width=42%}
+![](../grafiken/spannung/aufgabe-5-3.svg){width=42%}
 
 Ein Körper mit der Gewichtskraft $F_G$ hängt an zwei gleichen Stahlstäben mit Kreisquerschnitt
 (Durchmesser $d$).

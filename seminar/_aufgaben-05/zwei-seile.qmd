@@ -1,6 +1,6 @@
-### Aufgabe 5.7 · Balken an zwei Seilen
+### Aufgabe 5.6 · Balken an zwei Seilen
 
-![](../grafiken/spannung/aufgabe-5-7.svg){width=48%}
+![](../grafiken/spannung/aufgabe-5-6.svg){width=48%}
 
 Ein starrer Balken hängt an zwei unterschiedlich langen Stahlseilen und trägt in der Mitte die Kraft $F$.
 Er ist seitlich nicht geführt und kann sich deshalb schräg stellen.
