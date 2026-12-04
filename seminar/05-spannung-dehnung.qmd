@@ -32,6 +32,7 @@ format:
 
 Normalkräfte und Spannungen sind positiv bei **Zug**. Rechenweg: Normalkraft $N$ aus dem Gleichgewicht,
 Spannung $\sigma = N/A$, Dehnung $\varepsilon = \sigma/E$, Längenänderung $\Delta l = \varepsilon\,l$.
+Zusammengefasst ergibt das die **FLEA-Formel** $\Delta l = \dfrac{N\,l}{E\,A}$ (beim einfachen Zugstab ist $N = F$).
 
 ## Aufgaben
 
@@ -61,6 +62,8 @@ a) $N_1 = N_2 = F = 5$ kN · b) $\sigma_1 = 7{,}07$ N/mm², $\sigma_2 = 15{,}9$ 
 
 c) $\varepsilon_1 = 2{,}36 \cdot 10^{-3}$, $\varepsilon_2 = 5{,}31 \cdot 10^{-3}$ ·
 d) $\Delta l_1 = 0{,}943$ mm, $\Delta l_2 = 1{,}592$ mm, zusammen $\Delta l = 2{,}53$ mm
+
+e) mit der FLEA-Formel dieselben Werte
 :::
 
 ::: {.callout-tip collapse="true"}

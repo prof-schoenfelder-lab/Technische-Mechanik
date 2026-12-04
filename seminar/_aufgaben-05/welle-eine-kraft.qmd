@@ -9,5 +9,6 @@ a) Ermitteln Sie die Normalkraft in beiden Abschnitten.
 b) Berechnen Sie die Spannungen in beiden Abschnitten.
 c) Berechnen Sie die Dehnungen beider Abschnitte.
 d) Um wie viel verlängert sich die Welle insgesamt?
+e) Rechnen Sie die Längenänderungen noch einmal direkt mit der FLEA-Formel $\Delta l = \dfrac{N\,l}{E\,A}$.
 
 **Gegeben:** $F$ = 5 kN, $d_1$ = 30 mm, $l_1$ = 400 mm, $d_2$ = 20 mm, $l_2$ = 300 mm, $E$ = 3000 N/mm²

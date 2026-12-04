@@ -360,7 +360,9 @@ $$
 \sigma = \frac{N}{A}
 $$
 
-Einheit: $\text{N/mm}^2 = \text{MPa}$ (Megapascal).
+Einheit: N/mm². Wir rechnen durchgehend in N/mm², weil man sich dabei Kraft und Fläche vorstellen kann.
+In Normen, Tabellen und Rechenprogrammen steht meist **MPa** (Megapascal), das ist dieselbe Einheit:
+$1\ \text{MPa} = 10^6\ \text{N/m}^2 = 1\ \text{N/mm}^2$.
 
 Die Spannung sagt, wie viel Kraft **jedes Stück** des Querschnitts trägt, und damit, wie hoch der Werkstoff
 beansprucht ist.
@@ -383,16 +385,18 @@ $$
 Die Spannung sagt also, wie stark **jedes Stück** des Querschnitts belastet ist. Ein dickeres Bauteil ist bei
 gleicher Kraft geringer beansprucht.
 
-**Zahlenbeispiel:** Ein Rundstab mit $d = 10$ mm trägt $N = 10$ kN:
+**Zahlenbeispiel:** Ein Stab mit quadratischem Querschnitt, $b = h = 10$ mm, trägt $N = 10$ kN:
 
 $$
 \begin{aligned}
-A &= \frac{\pi\,d^2}{4}\\[2pt]
-&= 78{,}5\ \text{mm}^2\\[6pt]
-\sigma &= \frac{10\,000\ \text{N}}{78{,}5\ \text{mm}^2}\\[2pt]
-&= 127\ \text{N/mm}^2
+A &= b\,h\\[2pt]
+&= 100\ \text{mm}^2\\[6pt]
+\sigma &= \frac{10\,000\ \text{N}}{100\ \text{mm}^2}\\[2pt]
+&= 100\ \text{N/mm}^2
 \end{aligned}
 $$
+
+Bei doppelter Breite, $b = 20$ mm, ist $A = 200\ \text{mm}^2$ und $\sigma_2 = 50\ \text{N/mm}^2$.
 :::
 
 ::::
@@ -548,11 +552,13 @@ dieselbe Spannung dehnt er sich weniger.
 | Aluminium | 70 000 |
 | Beton | ≈ 30 000 |
 | Holz (längs der Faser) | ≈ 10 000 |
+| Holz (quer zur Faser) | ≈ 400 |
 | Kunststoff (z. B. PVC) | ≈ 3 000 |
 | Gummi | ≈ 1 … 5 |
 
 Gummi ist rund 100 000-mal weicher als Stahl. Deshalb konnten wir die Dehnung am Gummiband mit bloßem Auge
-sehen.
+sehen. Holz ist quer zur Faser 20- bis 30-mal weicher als längs: Holzbauteile werden deshalb so eingebaut,
+dass sie in Faserrichtung belastet werden.
 :::
 
 ::: {.schritt zeige="achsen-se materialien nichtlinear" zoom="0 0 10 10"}
@@ -759,8 +765,13 @@ $$
 \end{aligned}
 $$
 
-Die Masse hebt sich um $0{,}255$ mm, hängt aber immer noch tiefer als ohne Last. Die Spannung bleibt bei
-$115{,}4$ N/mm², denn das frei hängende Kabel kann sich ungehindert verkürzen.
+Die Masse hebt sich um $0{,}255$ mm, hängt aber immer noch tiefer als ohne Last.
+
+::: {.merke}
+**Freie Wärmedehnung erzeugt keine Spannung.** In ② und ③ ändert sich nur die Länge; die Spannung bleibt
+bei $115{,}4$ N/mm², denn sie kommt allein von der Kraft. Erst wenn die Wärmedehnung **behindert** wird, entsteht
+eine zusätzliche Spannung.
+:::
 
 ::: {.vertiefung titel="Ausführlicher: Und wenn sich das Kabel nicht frei verkürzen kann?"}
 Wäre das Kabel an beiden Enden fest eingespannt, könnte es sich beim Abkühlen nicht verkürzen. Dann entsteht
