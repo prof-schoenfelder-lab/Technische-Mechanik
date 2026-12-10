@@ -1,0 +1,23 @@
+### Aufgabe 6.4 · Starrer Träger auf Feder und Stab
+
+::: {.content-visible when-format="html"}
+![](../grafiken/unbestimmt/aufgabe-6-4.svg){width=65%}
+:::
+
+::: {.content-visible when-format="typst"}
+![](../grafiken/unbestimmt/aufgabe-6-4.svg){width=48%}
+:::
+
+Ein starrer Träger ist in $B$ gelenkig gelagert, stützt sich in der Mitte $C$ auf eine Feder und hängt am rechten
+Ende $D$ an einem Stahlstab. Im unbelasteten Zustand ist er waagerecht. Er trägt die Streckenlast $q$.
+
+a) Zählen Sie ab: Wie oft ist das System statisch unbestimmt?
+b) Wie hängen die Absenkungen $w_C$ und $w_D$ zusammen?
+c) Ermitteln Sie die Kräfte in $B$, in der Feder und im Stab, zuerst allgemein, dann mit Zahlen.
+d) Berechnen Sie die Spannung im Stab und die Absenkungen $w_C$ und $w_D$.
+e) Was ergibt sich für eine sehr weiche Feder ($c \to 0$) und für eine sehr steife Feder ($c \to \infty$)?
+
+**Gegeben:** $q$ = 10 kN/m, $a$ = 1 m, $l$ = 1 m, Stab mit Kreisquerschnitt $d$ = 10 mm, $E$ = 210 000 N/mm²,
+$c$ = 50&nbsp;kN/mm
+
+*Nach Götz, Aufgabe 2.2.5.*

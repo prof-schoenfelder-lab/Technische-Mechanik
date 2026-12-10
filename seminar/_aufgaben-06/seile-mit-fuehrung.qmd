@@ -1,0 +1,25 @@
+### Aufgabe 6.2 · Balken an zwei Seilen mit Führung
+
+::: {.content-visible when-format="html"}
+![](../grafiken/unbestimmt/aufgabe-6-2.svg){width=60%}
+:::
+
+::: {.content-visible when-format="typst"}
+![](../grafiken/unbestimmt/aufgabe-6-2.svg){width=55%}
+:::
+
+Der Balken aus Aufgabe 5.6 wird nun seitlich geführt. Die Führung lässt nur eine senkrechte Bewegung zu: Der
+Balken bleibt waagerecht.
+
+a) Zählen Sie ab: Warum ist das System jetzt statisch unbestimmt?
+b) Ermitteln Sie die Seilkräfte und die Spannungen in den Seilen.
+c) Um wie viel senkt sich der Balken ab?
+d) Welches Moment muss die Führung aufnehmen?
+e) Wie lang müsste Seil 1 sein ($L_2$ unverändert), damit die Führung keine Kraft aufnehmen muss? Vergleichen Sie
+   mit Aufgabe 5.6 d).
+
+*Hinweis:* Die Führung überträgt nur waagerechte Kräfte. Für die Seilkräfte bleibt deshalb eine
+Gleichgewichtsbedingung; die zweite Gleichung liefert die Verträglichkeit.
+
+**Gegeben:** $F$ = 8 kN, $b$ = 600 mm, $L_1$ = 600 mm, $A_1$ = 36 mm², $L_2$ = 300 mm, $A_2$ = 24 mm²,
+$E$ = 210 000 N/mm²

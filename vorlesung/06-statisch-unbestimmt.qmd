@@ -1,0 +1,482 @@
+---
+title: "Statisch unbestimmte Systeme"
+subtitle: "Festigkeitslehre · Vorlesung 6"
+page-layout: full
+---
+
+::: {.merke}
+**Worum geht es?** Bisher haben wir alle Kräfte allein aus dem Gleichgewicht berechnet. Das geht nur, wenn es
+genauso viele Gleichungen wie Unbekannte gibt. Heute sehen wir Systeme, bei denen das Gleichgewicht **nicht
+ausreicht**. Die fehlenden Gleichungen liefert die **Verformung**, mit dem Werkzeug aus Vorlesung 5: der
+FLEA-Formel $\Delta l = F\,l/(EA)$ und der Wärmedehnung $\alpha_\mathrm{T}\,\Delta T$.
+
+::: {.content-visible when-format="html"}
+Tipp: Mit **Bild↓ / Bild↑** oder **→ / ←** springen Sie von Schritt zu Schritt; Taste **B** schaltet den Beamer-Modus.
+Hinter **„Ausführlicher“** finden Sie zu vielen Schritten eine längere Erklärung zum Nachlesen.
+:::
+:::
+
+::: {.vertiefung titel="Richtigstellung zu Vorlesung 5: Holz quer zur Faser"}
+In der letzten Vorlesung kam die Frage, wie viel weicher Holz quer zur Faser ist. Nicht etwa um den Faktor 2,
+sondern **20- bis 30-mal**: längs der Faser $E \approx 10\,000$ N/mm², quer dazu nur etwa $400$ N/mm².
+:::
+
+## Einstieg: Stab an einer Feder
+
+:::: {.scrolly svg="../grafiken/unbestimmt/stab-feder.svg"}
+
+::: {.schritt zeige="system" zoom="72 39 10 10"}
+### Aufgabe
+
+Ein Aluminiumstab ist links fest eingespannt und stützt sich rechts über eine Feder an einer Wand ab. Bei
+Raumtemperatur ist die Feder entspannt. Dann wird der Stab um $\Delta T$ erwärmt.
+
+**Gegeben:** $l = 500$ mm, $A = 200$ mm², $E = 70\,000$ N/mm², $\alpha_\mathrm{T} = 23 \cdot 10^{-6}$ 1/K,
+$\Delta T = 60$ K, $c = 10$ kN/mm
+
+**Gesucht:** Kraft $F$ in Stab und Feder, Spannung $\sigma$ im Stab, Verschiebung $u$ des Stabendes
+:::
+
+::: {.schritt zeige="system fkb" dimmen="system" zoom="30 39 10 10"}
+### ① Gleichgewicht reicht nicht
+
+Der warme Stab will länger werden und drückt gegen die Feder. Die Feder drückt zurück, die Wand links ebenso.
+Am freigeschnittenen Stab:
+
+$$
+\rightarrow:\quad F_A - F = 0 \qquad(1)
+$$
+
+Daraus folgt nur $F_A = F$, aber nicht, **wie groß** $F$ ist. Eine Gleichung, zwei Unbekannte: Das System ist
+**statisch unbestimmt**.
+
+Die fehlende Gleichung finden wir, wenn wir uns ansehen, wie sich der Stab **verformt**.
+:::
+
+::: {.schritt zeige="frei" zoom="72 288 10 10"}
+### ② Gedankenmodell: frei erwärmt
+
+Wir nehmen die Feder gedanklich weg. Dann dehnt sich der Stab frei aus, ohne Kraft und ohne Spannung (wie das
+Kupferkabel in Vorlesung 5):
+
+$$
+\begin{aligned}
+\Delta l_\mathrm{T} &= \alpha_\mathrm{T}\,\Delta T\,l\\[2pt]
+&= 23 \cdot 10^{-6}\ \tfrac{1}{\text{K}} \cdot 60\ \text{K} \cdot 500\ \text{mm}\\[2pt]
+&= 0{,}69\ \text{mm}
+\end{aligned}
+$$
+:::
+
+::: {.schritt zeige="frei einbau" dimmen="frei" zoom="72 288 10 10"}
+### ③ Verträglichkeit
+
+Mit Feder kommt das Stabende nicht ganz so weit: Die Feder drückt es um $\Delta l_\mathrm{F}$ zurück. Nach
+der FLEA-Formel ist
+
+$$
+\Delta l_\mathrm{F} = \frac{F\,l}{E A}
+$$
+
+Die Feder wird dabei um $u$ zusammengedrückt, nach dem Federgesetz $u = F/c$. Stabende und Feder bewegen sich
+**gemeinsam**:
+
+$$
+\frac{F}{c} = \alpha_\mathrm{T}\,\Delta T\,l - \frac{F\,l}{E A} \qquad(2)
+$$
+
+Das ist die fehlende Gleichung, die **Verträglichkeitsbedingung**.
+:::
+
+::: {.schritt zeige="frei einbau skala" dimmen="frei einbau" zoom="72 288 10 10"}
+### ④ Lösen
+
+$$
+\begin{aligned}
+&\text{aus (2):}\\
+&\qquad \begin{aligned}
+F &= \frac{\alpha_\mathrm{T}\,\Delta T\,l}{\dfrac{1}{c} + \dfrac{l}{E A}}\\[4pt]
+&= \frac{0{,}69\ \text{mm}}{\dfrac{1}{10\,000\ \text{N/mm}} + \dfrac{1}{28\,000\ \text{N/mm}}}\\[4pt]
+&= 5084\ \text{N}
+\end{aligned}
+\end{aligned}
+$$
+
+Der Stab ist gedrückt, $N = -F$:
+
+$$
+\begin{aligned}
+\sigma &= \frac{N}{A}\\[2pt]
+&= \frac{-5084\ \text{N}}{200\ \text{mm}^2}\\[2pt]
+&= -25{,}4\ \text{N/mm}^2
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+u &= \frac{F}{c}\\[2pt]
+&= \frac{5084\ \text{N}}{10\,000\ \text{N/mm}}\\[2pt]
+&= 0{,}508\ \text{mm}
+\end{aligned}
+$$
+
+Von den $0{,}69$ mm freier Wärmedehnung bleiben $0{,}508$ mm übrig; $0{,}182$ mm drückt die Feder zurück.
+:::
+
+::: {.schritt zeige="grenzfaelle kurve" zoom="632 55 10 10"}
+### Grenzfälle
+
+Wie groß $F$ wird, hängt von der Feder ab:
+
+- **Sehr weiche Feder** ($c \to 0$): Der Stab dehnt sich frei, $F = 0$, $u = \Delta l_\mathrm{T}$.
+- **Sehr steife Feder** ($c \to \infty$): Das Stabende bleibt stehen, $u = 0$. Die ganze Wärmedehnung wird
+  zurückgedrückt:
+
+$$
+\begin{aligned}
+F &= E A\,\alpha_\mathrm{T}\,\Delta T\\[2pt]
+\sigma &= -E\,\alpha_\mathrm{T}\,\Delta T
+\end{aligned}
+$$
+
+Hier sind das $-96{,}6$ N/mm². Diese Spannung hängt weder von der Länge noch vom Querschnitt ab.
+
+::: {.merke}
+**Behinderte Wärmedehnung erzeugt Spannung.** Je steifer die Umgebung, desto größer die Kraft. Bei statisch
+unbestimmten Systemen bestimmen die **Steifigkeiten** mit, wie sich die Kräfte verteilen.
+:::
+
+::: {.vertiefung titel="Ausführlicher: Warum entsteht beim Kupferkabel keine Wärmespannung?"}
+Das Kupferkabel aus Vorlesung 5 hing frei: Seine Normalkraft folgt allein aus dem Gleichgewicht mit der Masse.
+Das System ist statisch bestimmt, die Wärmedehnung kann sich ungehindert einstellen. Das ist der Grenzfall
+$c \to 0$. Wäre das Kabel unten zusätzlich festgehalten, hätten wir den Fall $c \to \infty$.
+:::
+
+::: {.vertiefung titel="Ausführlicher: Lösung über das Verschiebungsfeld u(x)"}
+Für den Stab zwischen zwei Wänden geht es auch ohne Gedankenmodell. Die Normalkraft $N$ ist längs des Stabes
+konstant (keine Last dazwischen), aber unbekannt. Die Dehnung an jeder Stelle ist
+
+$$
+\varepsilon(x) = \frac{N}{E A} + \alpha_\mathrm{T}\,\Delta T
+$$
+
+Die Verschiebung ist das Integral der Dehnung (Vorlesung 5, $\varepsilon = \mathrm du/\mathrm dx$):
+
+$$
+u(x) = \left(\frac{N}{E A} + \alpha_\mathrm{T}\,\Delta T\right) x + C
+$$
+
+Zwei **Randbedingungen**: Beide Enden sitzen an einer Wand.
+
+$$
+\begin{aligned}
+&u(0) = 0 \;\Rightarrow\; C = 0\\[2pt]
+&u(l) = 0 \;\Rightarrow\; N = -E A\,\alpha_\mathrm{T}\,\Delta T
+\end{aligned}
+$$
+
+Eine Randbedingung bestimmt die Integrationskonstante, die zweite liefert die statisch unbestimmte Größe $N$.
+Damit ist $\sigma = N/A = -E\,\alpha_\mathrm{T}\,\Delta T$ und $u(x) = 0$ überall. So rechnet man, wenn sich
+$N$, $A$ oder $\Delta T$ längs des Stabes ändern.
+:::
+:::
+
+::: {.schritt zeige="frei einbau skala" dimmen="frei" zoom="72 288 10 10"}
+### Ausprobieren
+
+Im Notebook stellen Sie die Federsteifigkeit $c$, die Erwärmung $\Delta T$ und den Werkstoff selbst ein und
+sehen, wie sich Kraft, Spannung und Verschiebung ändern.
+
+::: {.notebook titel="Ausprobieren: Erwärmter Stab an einer Feder" src="../notebooks/stab-feder/index.html"}
+Sagen Sie **vorher** voraus: Verdoppelt sich die Kraft, wenn die Feder doppelt so steif ist? Welcher Stab
+bekommt bei gleicher Erwärmung die größere Spannung, Aluminium oder Stahl? Bleibt das so bei einer sehr
+steifen Feder?
+:::
+:::
+
+::::
+
+## Statisch bestimmt oder unbestimmt?
+
+:::: {.scrolly svg="../grafiken/unbestimmt/unbestimmt.svg"}
+
+::: {.schritt zeige="bestimmt unbestimmt-sys" zoom="60 31 10 10"}
+### Abzählen
+
+Ob das Gleichgewicht ausreicht, sagt das Abzählkriterium aus Vorlesung 2. Ein Stab mit Gelenken an beiden Enden
+(Pendelstütze) wirkt wie ein Loslager: Er überträgt **eine** Kraft in seiner Richtung.
+
+Links, Balken mit Festlager und einer Stütze. **Abzählen:** $n = 1$ Körper, $a = 3$ Lagerreaktionen,
+$z = 0$ Gelenkreaktionen
+
+$$
+\begin{aligned}
+3n &= a + z\\
+3 \cdot 1 &= 3 + 0\\
+3 &= 3
+\end{aligned}
+$$
+
+**Statisch bestimmt.**
+
+Rechts kommt ein zweiter Stab dazu. **Abzählen:** $n = 1$ Körper, $a = 4$ Lagerreaktionen,
+$z = 0$ Gelenkreaktionen
+
+$$
+\begin{aligned}
+3n &= a + z\\
+3 \cdot 1 &= 4 + 0\\
+3 &< 4
+\end{aligned}
+$$
+
+**Statisch unbestimmt** (einfach: eine Gleichung fehlt).
+:::
+
+::: {.schritt zeige="bestimmt unbestimmt-sys rezept" dimmen="bestimmt unbestimmt-sys" zoom="25 31 10 10"}
+### Kochrezept
+
+Für jedes statisch unbestimmte System gehen wir gleich vor:
+
+① **Statik:** Gleichgewicht am Freikörperbild, Stabkräfte als Zug ansetzen. Unbekannte und Gleichungen zählen.
+
+② **Kinematik:** Wie hängen die Verschiebungen zusammen? Daraus folgt die **Verträglichkeitsbedingung**
+zwischen den Längenänderungen.
+
+③ **Stoffgesetz:** Längenänderung jedes Stabes, $\Delta l = N\,l/(EA) + \alpha_\mathrm{T}\,\Delta T\,l$.
+
+④ **Lösen:** ③ in ② einsetzen; das ist die fehlende Gleichung. Zusammen mit ① ergibt sich alles.
+
+Beim Stab an der Feder war die Kinematik einfach: Stabende und Feder bewegen sich gemeinsam.
+:::
+
+::::
+
+## Starrer Balken an zwei Stäben
+
+:::: {.scrolly svg="../grafiken/unbestimmt/balken-zwei-staebe.svg"}
+
+::: {.schritt zeige="system" zoom="110 31 10 10"}
+### Aufgabe
+
+Ein starrer Balken ist in $A$ gelenkig gelagert und wird von zwei Stäben gehalten: Stab 1 steht senkrecht unter
+dem linken Ende, Stab 2 führt von der Balkenmitte schräg nach oben zum Punkt $C$ über $A$. Am linken Ende
+greift die Kraft $F$ an.
+
+**Gegeben:** $F$, $L$; beide Stäbe mit derselben Dehnsteifigkeit $EA$
+
+**Gesucht:** Stabkräfte $F_{S1}$, $F_{S2}$ und Lagerkräfte in $A$
+:::
+
+::: {.schritt zeige="system fkb" dimmen="system" zoom="110 31 10 10"}
+### ① Statik
+
+Stab 2 ist $L_2 = \sqrt{L^2 + (2L)^2} = \sqrt5\,L$ lang, also $\sin\alpha = 2/\sqrt5$, $\cos\alpha = 1/\sqrt5$
+($\alpha = 63{,}4°$).
+
+$$
+\begin{aligned}
+&\rightarrow:\quad F_{S2}\cos\alpha + F_{AH} = 0 &&\qquad(1)\\
+&\uparrow:\quad -F - F_{S1} + F_{S2}\sin\alpha + F_{AV} = 0 &&\qquad(2)\\
+&\curvearrowleft A:\quad 2L\,F + 2L\,F_{S1} - L\,F_{S2}\sin\alpha = 0 &&\qquad(3)
+\end{aligned}
+$$
+
+Vier Unbekannte, drei Gleichungen: **einfach statisch unbestimmt**.
+:::
+
+::: {.schritt zeige="system kinematik" dimmen="system" zoom="110 31 10 10"}
+### ② Kinematik: Drehung um A
+
+Der starre Balken kann sich nur um $A$ drehen, um einen kleinen Winkel $\varphi$. Bei kleinen Winkeln dürfen wir
+die Kreisbahn der Punkte durch ihre **Tangente** ersetzen: Beide Punkte bewegen sich senkrecht nach unten.
+
+$$
+\begin{aligned}
+u_1 &= 2L\,\varphi\\
+u_2 &= L\,\varphi
+\end{aligned}
+\qquad\Rightarrow\qquad u_1 = 2\,u_2
+$$
+
+Stab 1 wird um $u_1$ **kürzer**: $\Delta L_1 = -u_1$.
+
+::: {.vertiefung titel="Ausführlicher: Warum dürfen wir kleine Winkel annehmen?"}
+Die Stäbe verformen sich elastisch, um Bruchteile eines Millimeters. Der Balken dreht sich deshalb nur um einen
+winzigen Winkel. Dann ist der Bogen praktisch gleich der Tangente, und auch der Winkel $\alpha$ von Stab 2 ändert
+sich nicht merklich. In der Grafik ist die Drehung stark vergrößert.
+:::
+:::
+
+::: {.schritt zeige="kinematik projektion" dimmen="kinematik" zoom="696 250 10 10"}
+### ② Kinematik: schräger Stab
+
+Stab 2 ist schräg. Seine Längenänderung ist der Anteil der Verschiebung $u_2$ **in Stabrichtung**, also die
+Projektion von $u_2$ auf die Stabachse:
+
+$$
+\Delta L_2 = u_2\,\sin\alpha
+$$
+
+Der Punkt entfernt sich von $C$: Stab 2 wird länger. Mit $u_1 = 2\,u_2$ und $\Delta L_1 = -u_1$:
+
+$$
+-\Delta L_1 = \frac{2\,\Delta L_2}{\sin\alpha}
+$$
+
+Das ist die Verträglichkeitsbedingung.
+:::
+
+::: {.schritt zeige="system fkb" dimmen="system" zoom="110 31 10 10"}
+### ③ Stoffgesetz
+
+Nach der FLEA-Formel:
+
+$$
+\begin{aligned}
+\Delta L_1 &= \frac{F_{S1}\,L}{E A}\\[4pt]
+\Delta L_2 &= \frac{F_{S2}\,\sqrt5\,L}{E A}
+\end{aligned}
+$$
+
+Eingesetzt in die Verträglichkeitsbedingung, mit $\sin\alpha = 2/\sqrt5$:
+
+$$
+\begin{aligned}
+-\frac{F_{S1}\,L}{E A} &= \frac{2\,F_{S2}\,\sqrt5\,L}{E A} \cdot \frac{\sqrt5}{2}\\[4pt]
+F_{S1} &= -5\,F_{S2} &&\qquad(4)
+\end{aligned}
+$$
+
+Das ist die fehlende vierte Gleichung.
+:::
+
+::: {.schritt zeige="system fkb" dimmen="system" zoom="110 31 10 10"}
+### ④ Lösen
+
+$$
+\begin{aligned}
+&\text{(4) in (3):}\\
+&\qquad \begin{aligned}
+2L\,F - 10L\,F_{S2} - L\,F_{S2}\sin\alpha &= 0\\[2pt]
+F_{S2} &= \frac{2F}{10 + \sin\alpha}\\[2pt]
+&= 0{,}184\,F
+\end{aligned}\\[6pt]
+&\text{aus (4):}\quad \begin{aligned} F_{S1} &= -5\,F_{S2}\\ &= -0{,}918\,F \end{aligned}\\[6pt]
+&\text{aus (1):}\quad \begin{aligned} F_{AH} &= -F_{S2}\cos\alpha\\ &= -0{,}082\,F \end{aligned}\\[6pt]
+&\text{aus (2):}\quad \begin{aligned} F_{AV} &= F + F_{S1} - F_{S2}\sin\alpha\\ &= -0{,}082\,F \end{aligned}
+\end{aligned}
+$$
+
+Stab 1 ist **gedrückt** und trägt fast die ganze Last. Er sitzt direkt unter der Kraft, ist kürzer und steht
+in Lastrichtung: Er ist die **steifere** Stütze.
+:::
+
+::::
+
+## Kasten an Seilen mit Führung
+
+:::: {.scrolly svg="../grafiken/unbestimmt/kasten-seile.svg"}
+
+::: {.schritt zeige="system" zoom="122 153 10 10"}
+### Aufgabe
+
+Ein starrer Kasten ist seitlich geführt und kann sich nur senkrecht bewegen. Er trägt die Last $F$ und hängt an
+zwei Seilen; ein drittes Seil führt über eine Rolle zu einem Gegengewicht.
+
+**Gegeben:** $F = 8$ kN, $F_G = 5$ kN, $L_1 = 60$ cm, $A_1 = 36$ mm², $L_2 = 30$ cm, $A_2 = 12$ mm²,
+alle Seile aus Stahl, $E = 210\,000$ N/mm²
+
+**Gesucht:** Seilkräfte $F_{S1}$ und $F_{S2}$
+:::
+
+::: {.schritt zeige="system fkb" dimmen="system" zoom="122 153 10 10"}
+### ① Statik
+
+Die Führung überträgt nur waagerechte Kräfte (und damit ein Moment). In $\rightarrow$ und $\curvearrowleft$
+stehen deshalb nur ihre Kräfte; für die Seilkräfte bleibt
+
+$$
+\uparrow:\quad F_{S2} + F_{S1} + F_G - F = 0 \qquad(1)
+$$
+
+Eine Gleichung, zwei Unbekannte: **einfach statisch unbestimmt**.
+:::
+
+::: {.schritt zeige="system fkb vertraeglich" dimmen="system fkb" zoom="122 103 10 10"}
+### ② Kinematik
+
+Der Kasten bleibt waagerecht und senkt sich als Ganzes. Beide Seile werden also um **denselben** Betrag
+länger:
+
+$$
+\Delta L_1 = \Delta L_2 \qquad(2)
+$$
+
+In Aufgabe 5.6 fehlte die Führung: Dort konnte sich der Balken schräg stellen, und das System war statisch
+bestimmt.
+:::
+
+::: {.schritt zeige="system fkb vertraeglich" dimmen="system fkb" zoom="122 103 10 10"}
+### ③ Stoffgesetz und ④ Lösen
+
+$$
+\begin{aligned}
+&\text{(2) mit FLEA:}\\
+&\qquad \begin{aligned}
+\frac{F_{S1}\,L_1}{E A_1} &= \frac{F_{S2}\,L_2}{E A_2}\\[4pt]
+F_{S1} &= F_{S2}\,\frac{L_2}{L_1}\,\frac{A_1}{A_2}\\[2pt]
+&= 1{,}5\,F_{S2}
+\end{aligned}\\[6pt]
+&\text{in (1):}\\
+&\qquad \begin{aligned}
+2{,}5\,F_{S2} &= F - F_G\\[2pt]
+F_{S2} &= 1200\ \text{N}\\[2pt]
+F_{S1} &= 1800\ \text{N}
+\end{aligned}
+\end{aligned}
+$$
+
+Beide Seile verlängern sich um $0{,}143$ mm; die Spannungen sind $50$ und $100$ N/mm².
+
+::: {.merke}
+**Die steifere Seite trägt mehr.** Seil 1 ist doppelt so lang, aber dreimal so dick: $EA_1/L_1 = 12{,}6$ kN/mm
+gegenüber $EA_2/L_2 = 8{,}4$ kN/mm. Bei gleicher Verlängerung teilen sich die Seile die Last im Verhältnis
+ihrer Steifigkeiten.
+:::
+:::
+
+::::
+
+## Zusammenfassung
+
+:::: {.scrolly svg="../grafiken/unbestimmt/zusammenfassung.svg"}
+
+::: {.schritt zeige="k-erkennen k-rezept k-stoff" zoom="15 15 10 10"}
+### Erkennen und Vorgehen
+
+Ein System ist **statisch unbestimmt**, wenn es mehr Unbekannte als Gleichgewichtsbedingungen hat
+($3n < a + z$). Die fehlenden Gleichungen kommen aus der Verformung:
+
+① Statik → ② Kinematik → ③ Stoffgesetz → ④ Lösen.
+
+Das Stoffgesetz für Stäbe kennen wir aus Vorlesung 5: $\Delta l = N\,l/(EA) + \alpha_\mathrm{T}\,\Delta T\,l$.
+:::
+
+::: {.schritt zeige="k-erkennen k-rezept k-stoff k-kinematik k-waerme k-steifigkeit" dimmen="k-erkennen k-rezept k-stoff" zoom="15 15 10 10"}
+### Was man sich merken sollte
+
+- **Verträglichkeit:** Bei kleinen Winkeln bewegen sich Punkte auf der Tangente; ein schräger Stab ändert seine
+  Länge um den Anteil der Verschiebung in Stabrichtung.
+- **Behinderte Wärmedehnung** erzeugt Spannung, im Grenzfall starrer Wände $\sigma = -E\,\alpha_\mathrm{T}\,\Delta T$.
+- **Steifigkeiten verteilen die Kräfte:** Die steifere Seite trägt mehr.
+:::
+
+::::
+
+**Weiter:** [Aufgaben zu Statisch unbestimmte Systeme](../seminar/06-statisch-unbestimmt.qmd)
+
+::: {.small .text-muted}
+Literatur: Gross/Hauger/Schröder/Wall, Technische Mechanik 2, Kap. 1.4–1.6 · Dankert/Dankert, Technische
+Mechanik, Kap. 14
+:::

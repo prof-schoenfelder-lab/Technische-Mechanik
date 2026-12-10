@@ -43,6 +43,8 @@ website:
             text: "4 · Schnittgrößen"
           - href: vorlesung/05-spannung-dehnung.qmd
             text: "5 · Dehnung, Spannung, Stoffgesetz"
+          - href: vorlesung/06-statisch-unbestimmt.qmd
+            text: "6 · Statisch unbestimmte Systeme"
       - text: Seminar
         menu:
           - href: seminar/01-grundlagen.qmd
@@ -53,6 +55,8 @@ website:
             text: "4 · Schnittgrößen"
           - href: seminar/05-spannung-dehnung.qmd
             text: "5 · Dehnung, Spannung, Stoffgesetz"
+          - href: seminar/06-statisch-unbestimmt.qmd
+            text: "6 · Statisch unbestimmte Systeme"
     right:
       - text: "Prof. Dr.-Ing. Stephan Schönfelder"
         href: "https://fing.htwk-leipzig.de/fakultaet/professuren/prof-stephan-schoenfelder"

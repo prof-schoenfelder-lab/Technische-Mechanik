@@ -1,0 +1,18 @@
+### Aufgabe 6.3 · Abgesetzter Stab mit Spalt
+
+![](../grafiken/unbestimmt/aufgabe-6-3.svg){width=75%}
+
+Ein abgesetzter Stahlstab ist links fest eingespannt. Zwischen seinem rechten Ende und einer starren Wand
+bleibt bei Raumtemperatur der Spalt $d$. Der Stab wird um $\Delta T$ erwärmt.
+
+a) Bei welcher Temperaturerhöhung $\Delta T_1$ berührt der Stab die Wand?
+b) Welche Kraft drückt der Stab bei $\Delta T$ gegen die Wand?
+c) Berechnen Sie die Spannungen in beiden Abschnitten. Wo ist die Spannung am größten?
+d) Wie groß ist die Sicherheit gegen Bruch?
+
+*Hinweis:* Bis der Spalt geschlossen ist, dehnt sich der Stab frei aus. Erst die weitere Erwärmung wird behindert.
+
+**Gegeben:** $l_1$ = 2 m, $A_1$ = 8 cm², $l_2$ = 1,5 m, $A_2$ = 7 cm², $d$ = 1,2 mm, $\Delta T$ = 40 K,
+$E$ = 210 000 N/mm², $\alpha_\mathrm{T}$ = 12&nbsp;·&nbsp;10⁻⁶&nbsp;1/K, $R_m$ = 650 N/mm²
+
+*Nach Götz, Aufgabe 2.2.4.*

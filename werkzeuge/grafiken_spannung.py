@@ -926,38 +926,9 @@ def aufgabe_5_1():
     return abb.speichern(ZIEL / "aufgabe-5-1.svg")
 
 
-# Stab zwischen Wänden (Vorlage Vorlesung 6)  Stab zwischen zwei starren Wänden, erwärmt
-def aufgabe_stab_zwischen_waenden():
-    abb, e = _aufgabe("Aufgabe Stab zwischen Wänden (Vorlage Vorlesung 6)", 600, 200)
-    x0, x1, y, h = 90, 500, 80, 30
-    e.append(einspannung(x0, y, 80, "links"))
-    e.append(einspannung(x1, y, 80, "rechts"))
-    e.append(rechteck(x0, y - h / 2, x1, y + h / 2, "#f6d9c8"))
-    e.append(text((x0 + x1) / 2, y, "[Δ]T", SCHWARZ, 18))
-    e.append(text(x0 + 70, y, "d", GRUEN, 17))
-    e.append(mass(x0, y + h / 2, x1, y + h / 2, "l", abstand=-34))
-    return abb.speichern(ZIEL / "aufgabe-stab-zwischen-waenden.svg")
-
-
-# Stab mit Feder (Vorlage Vorlesung 6)  Stab, an einem Ende fest, am anderen über eine Feder an der Wand; erwärmt
-def aufgabe_stab_mit_feder():
-    abb, e = _aufgabe("Aufgabe Stab mit Feder (Vorlage Vorlesung 6)", 620, 210)
-    x0, xs, xw, y, h = 70, 400, 540, 85, 30
-    e.append(einspannung(x0, y, 80, "links"))
-    e.append(einspannung(xw, y, 80, "rechts"))
-    e.append(rechteck(x0, y - h / 2, xs, y + h / 2, "#f6d9c8"))
-    e.append(rechteck(xs, y - 18, xs + 7, y + 18, "#cfcfcf"))
-    e.append(feder_h(xs + 7, xw, y, breite=18, windungen=6))
-    e.append(text((x0 + xs) / 2, y, "[Δ]T", SCHWARZ, 18))
-    e.append(text((x0 + xs) / 2, y - h / 2 - 16, "E, A, α_T", GRUEN, 16))
-    e.append(text((xs + xw) / 2 + 4, y - 30, "c", GRUEN, 18))
-    e.append(mass(x0, y + h / 2, xs, y + h / 2, "l", abstand=-34))
-    return abb.speichern(ZIEL / "aufgabe-stab-mit-feder.svg")
-
-
 if __name__ == "__main__":
     for fn in (einordnung, beanspruchungsarten, feder_modell, spannung, normal_schub, abgesetzter_stab, kerbe, gummiband, gummiband_knoten,
                stoffgesetz, weitere_kennwerte, waermedehnung, kupferkabel, zusammenfassung,
-               aufgabe_5_1, aufgabe_stab_zwischen_waenden, aufgabe_5_2, aufgabe_5_3, aufgabe_5_4, aufgabe_5_5,
-               aufgabe_5_6, aufgabe_stab_mit_feder):
+               aufgabe_5_1, aufgabe_5_2, aufgabe_5_3, aufgabe_5_4, aufgabe_5_5,
+               aufgabe_5_6):
         print(fn())

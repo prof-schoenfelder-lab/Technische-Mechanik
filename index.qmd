@@ -20,7 +20,7 @@ Willkommen! Diese Seite begleitet Vorlesung und Seminar.
 | 3 | **Übung: Gleichgewicht** (Aufgaben mit Lösungsweg) | [Vorlesung](vorlesung/03-gleichgewicht.qmd) | – |
 | 4 | **Schnittgrößen** | [Vorlesung](vorlesung/04-schnittgroessen.qmd) | [Seminar](seminar/04-schnittgroessen.qmd) |
 | 5 | **Dehnung, Spannung, Stoffgesetz** | [Vorlesung](vorlesung/05-spannung-dehnung.qmd) | [Seminar](seminar/05-spannung-dehnung.qmd) |
-| 6 | Statisch unbestimmte Stabsysteme | – | – |
+| 6 | **Statisch unbestimmte Systeme** | [Vorlesung](vorlesung/06-statisch-unbestimmt.qmd) | [Seminar](seminar/06-statisch-unbestimmt.qmd) |
 | 7 | Schwerpunkt und Flächenmomente | – | – |
 | 8 | Gerade Biegung | – | – |
 | 9 | Zusammengesetzte Beanspruchung und Festigkeitshypothesen | – | – |

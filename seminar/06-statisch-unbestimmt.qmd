@@ -1,0 +1,91 @@
+---
+title: "Seminar 6 · Statisch unbestimmte Systeme"
+subtitle: "Technische Mechanik · Festigkeitslehre"
+format:
+  html: default
+  typst:
+    papersize: a4
+    margin:
+      x: 2cm
+      y: 2cm
+    fontsize: 11pt
+    mainfont: "Source Sans Pro"
+    font-paths: ["../assets/fonts"]
+    include-in-header:
+      text: |
+        #show math.equation.where(block: true): set align(left)
+        #set text(lang: "de")
+        // Dezimalkomma ohne Abstand dahinter (sonst „0, 6“ wie eine Aufzählung)
+        #show math.equation: it => { show ",": math.class("normal", ","); it }
+        #set page(header: align(right, image("../assets/logos/htwk-schwarz.svg", height: 0.8cm)), footer: context [#text(size: 8pt)[Technische Mechanik · Prof. Dr.-Ing. Stephan Schönfelder #h(1fr) #counter(page).display()]])
+---
+
+::: {.content-visible when-format="html"}
+::: {.merke}
+**So arbeiten Sie mit dieser Aufgabensammlung**
+
+1. Lösen Sie die Aufgaben **auf Papier** nach dem Kochrezept aus der Vorlesung. [Aufgabenblatt als PDF](06-statisch-unbestimmt.pdf)
+2. **Kontrollieren** Sie Ihre Ergebnisse mit den Ergebnissen unten.
+:::
+:::
+
+Normalkräfte und Spannungen sind positiv bei **Zug**. Vorgehen bei statisch unbestimmten Systemen:
+① **Statik** (Gleichgewicht, Unbekannte zählen), ② **Kinematik** (Verträglichkeitsbedingung),
+③ **Stoffgesetz** $\Delta l = \dfrac{N\,l}{E\,A} + \alpha_\mathrm{T}\,\Delta T\,l$, ④ **Lösen**.
+
+## Aufgaben
+
+{{< include _aufgaben-06/stab-zwischen-waenden.qmd >}}
+
+{{< pagebreak >}}
+
+{{< include _aufgaben-06/seile-mit-fuehrung.qmd >}}
+
+{{< pagebreak >}}
+
+{{< include _aufgaben-06/stab-mit-spalt.qmd >}}
+
+{{< include _aufgaben-06/balken-feder-stab.qmd >}}
+
+::: {.content-visible when-format="html"}
+
+## Ergebnisse zur Kontrolle
+
+::: {.callout-tip collapse="true"}
+## Aufgabe 6.1
+a) $\Delta l_\mathrm{T} = 0{,}60$ mm · b) $\sigma = -126$ N/mm² (Druck) · c) $F = 39{,}6$ kN ·
+d) $\Delta T = 93{,}3$ K
+:::
+
+::: {.callout-tip collapse="true"}
+## Aufgabe 6.2
+a) $3 \cdot 1 < 4$: zwei Seilkräfte und zwei Führungsreaktionen (waagerechte Kraft und Moment); einfach statisch unbestimmt
+
+b) $S_1 = 3429$ N, $S_2 = 4571$ N; $\sigma_1 = 95{,}2$ N/mm², $\sigma_2 = 190{,}5$ N/mm² ·
+c) $\Delta L = 0{,}272$ mm
+
+d) $M = 343$ N·m · e) $L_1 = 450$ mm, wie in Aufgabe 5.6 d)
+:::
+
+::: {.callout-tip collapse="true"}
+## Aufgabe 6.3
+a) $\Delta T_1 = 28{,}6$ K · b) $F = 21{,}7$ kN (Druck) ·
+c) $\sigma_1 = -27{,}1$ N/mm², $\sigma_2 = -31{,}0$ N/mm², am größten im dünnen Abschnitt · d) $S = R_m/|\sigma_2| = 21$
+:::
+
+::: {.callout-tip collapse="true"}
+## Aufgabe 6.4
+a) einfach statisch unbestimmt · b) $w_D = 2\,w_C$
+
+c) $F_B = F_D = \dfrac{q\,a}{1 + \dfrac{c\,l}{4\,E A}} = 5{,}69$ kN, $F_C = \dfrac{2\,q\,a}{1 + \dfrac{4\,E A}{c\,l}} = 8{,}62$ kN
+
+d) $\sigma = 72{,}4$ N/mm², $w_C = 0{,}172$ mm, $w_D = 0{,}345$ mm
+
+e) $c \to 0$: $F_B = F_D = q\,a$, $F_C = 0$ · $c \to \infty$: $F_C = 2\,q\,a$, $F_B = F_D = 0$
+:::
+
+:::
+
+::: {.content-visible when-format="typst"}
+*Ergebnisse zur Kontrolle finden Sie auf der Kurswebseite.*
+:::
