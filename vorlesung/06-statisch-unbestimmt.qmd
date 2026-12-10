@@ -202,20 +202,18 @@ $N$, $A$ oder $\Delta T$ längs des Stabes ändern.
 :::
 :::
 
-::::
+::: {.schritt zeige="frei einbau skala" dimmen="frei" zoom="72 288 10 10"}
+### Ausprobieren
 
-::: {.merke}
-**Ausprobieren: Erwärmter Stab an einer Feder**
-
-Im Notebook stellen Sie die Federsteifigkeit $c$, die Erwärmung $\Delta T$ und den Werkstoff selbst ein und
-sehen, wie sich Kraft, Spannung und Verschiebung ändern.
-
-Sagen Sie **vorher** voraus: Verdoppelt sich die Kraft, wenn die Feder doppelt so steif ist? Welcher Stab
-bekommt bei gleicher Erwärmung die größere Spannung, Aluminium oder Stahl? Bleibt das so bei einer sehr
-steifen Feder?
-
-**[Notebook öffnen ↗](../notebooks/stab-feder/index.html){target="_blank"}** (neuer Tab)
+::: {style="border-left: 4px solid #0050b4; padding: 0.3rem 0 0.3rem 1rem; margin: 1rem 0;"}
+**Ausprobieren:** Im Notebook [Erwärmter Stab an einer Feder](../notebooks/stab-feder/index.html){target="_blank"}
+stellen Sie die Federsteifigkeit $c$, die Erwärmung $\Delta T$ und den Werkstoff selbst ein. Sagen Sie
+**vorher** voraus: Verdoppelt sich die Kraft, wenn die Feder doppelt so steif ist? Welcher Stab bekommt bei
+gleicher Erwärmung die größere Spannung, Aluminium oder Stahl? Bleibt das so bei einer sehr steifen Feder?
 :::
+:::
+
+::::
 
 ## Statisch bestimmt oder unbestimmt?
 
