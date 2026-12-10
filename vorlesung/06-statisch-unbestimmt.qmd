@@ -71,29 +71,50 @@ $$
 ::: {.schritt zeige="frei einbau" dimmen="frei" zoom="72 288 10 10"}
 ### ③ Verträglichkeit
 
-Mit Feder kommt das Stabende nicht ganz so weit: Die Feder drückt es um $\Delta l_\mathrm{F}$ zurück. Nach
-der FLEA-Formel ist
+Zuerst nur die Geometrie, noch ohne Kräfte. Wir verfolgen das **rechte Stabende**:
+
+- Die Wärme schiebt es um $\Delta l_\mathrm{T}$ nach rechts.
+- Die Feder drückt es um $\Delta l_\mathrm{F}$ zurück.
+
+Die beiden Anteile **addieren sich** (mit Vorzeichen) zur Verschiebung $u$ des Stabendes. Das Stabende ist mit
+der Feder verbunden: Die Feder wird um **dasselbe** $u$ zusammengedrückt. Stab und Feder müssen also
+zusammenpassen:
 
 $$
-\Delta l_\mathrm{F} = \frac{F\,l}{E A}
+u = \Delta l_\mathrm{T} - \Delta l_\mathrm{F} \qquad(2)
 $$
 
-Die Feder wird dabei um $u$ zusammengedrückt, nach dem Federgesetz $u = F/c$. Stabende und Feder bewegen sich
-**gemeinsam**:
-
-$$
-\frac{F}{c} = \alpha_\mathrm{T}\,\Delta T\,l - \frac{F\,l}{E A} \qquad(2)
-$$
-
-Das ist die fehlende Gleichung, die **Verträglichkeitsbedingung**.
+Das ist die **Verträglichkeitsbedingung**.
 :::
 
-::: {.schritt zeige="frei einbau skala" dimmen="frei einbau" zoom="72 288 10 10"}
-### ④ Lösen
+::: {.schritt zeige="frei einbau" dimmen="frei" zoom="72 288 10 10"}
+### ④ Stoffgesetz einsetzen
+
+Jetzt drücken wir jede Verschiebung in (2) durch die Kraft $F$ aus:
 
 $$
 \begin{aligned}
-&\text{aus (2):}\\
+\Delta l_\mathrm{T} &= \alpha_\mathrm{T}\,\Delta T\,l &&\text{(Wärmedehnung)}\\[2pt]
+\Delta l_\mathrm{F} &= \frac{F\,l}{E A} &&\text{(FLEA-Formel)}\\[2pt]
+u &= \frac{F}{c} &&\text{(Federgesetz)}
+\end{aligned}
+$$
+
+Eingesetzt in (2):
+
+$$
+\frac{F}{c} = \alpha_\mathrm{T}\,\Delta T\,l - \frac{F\,l}{E A} \qquad(3)
+$$
+
+Das ist die fehlende Gleichung, jetzt mit nur einer Unbekannten.
+:::
+
+::: {.schritt zeige="frei einbau skala" dimmen="frei einbau" zoom="72 288 10 10"}
+### ⑤ Lösen
+
+$$
+\begin{aligned}
+&\text{aus (3):}\\
 &\qquad \begin{aligned}
 F &= \frac{\alpha_\mathrm{T}\,\Delta T\,l}{\dfrac{1}{c} + \dfrac{l}{E A}}\\[4pt]
 &= \frac{0{,}69\ \text{mm}}{\dfrac{1}{10\,000\ \text{N/mm}} + \dfrac{1}{28\,000\ \text{N/mm}}}\\[4pt]
@@ -181,20 +202,20 @@ $N$, $A$ oder $\Delta T$ längs des Stabes ändern.
 :::
 :::
 
-::: {.schritt zeige="frei einbau skala" dimmen="frei" zoom="72 288 10 10"}
-### Ausprobieren
+::::
+
+::: {.merke}
+**Ausprobieren: Erwärmter Stab an einer Feder**
 
 Im Notebook stellen Sie die Federsteifigkeit $c$, die Erwärmung $\Delta T$ und den Werkstoff selbst ein und
 sehen, wie sich Kraft, Spannung und Verschiebung ändern.
 
-::: {.notebook titel="Ausprobieren: Erwärmter Stab an einer Feder" src="../notebooks/stab-feder/index.html"}
 Sagen Sie **vorher** voraus: Verdoppelt sich die Kraft, wenn die Feder doppelt so steif ist? Welcher Stab
 bekommt bei gleicher Erwärmung die größere Spannung, Aluminium oder Stahl? Bleibt das so bei einer sehr
 steifen Feder?
-:::
-:::
 
-::::
+**[Notebook öffnen ↗](../notebooks/stab-feder/index.html){target="_blank"}** (neuer Tab)
+:::
 
 ## Statisch bestimmt oder unbestimmt?
 
@@ -240,14 +261,16 @@ Für jedes statisch unbestimmte System gehen wir gleich vor:
 
 ① **Statik:** Gleichgewicht am Freikörperbild, Stabkräfte als Zug ansetzen. Unbekannte und Gleichungen zählen.
 
-② **Kinematik:** Wie hängen die Verschiebungen zusammen? Daraus folgt die **Verträglichkeitsbedingung**
-zwischen den Längenänderungen.
+② **Kinematik:** Welche Verschiebungen müssen **gleich** sein, welche **addieren sich**? Zuerst nur die
+Geometrie aufschreiben, noch ohne Kräfte. Das ist die **Verträglichkeitsbedingung** zwischen den
+Längenänderungen.
 
 ③ **Stoffgesetz:** Längenänderung jedes Stabes, $\Delta l = N\,l/(EA) + \alpha_\mathrm{T}\,\Delta T\,l$.
 
-④ **Lösen:** ③ in ② einsetzen; das ist die fehlende Gleichung. Zusammen mit ① ergibt sich alles.
+④ **Lösen:** Erst jetzt ③ in ② einsetzen; das ist die fehlende Gleichung. Zusammen mit ① ergibt sich alles.
 
-Beim Stab an der Feder war die Kinematik einfach: Stabende und Feder bewegen sich gemeinsam.
+Beim Stab an der Feder: Wärmedehnung und Rückdrückung addieren sich zur Verschiebung des Stabendes, und die
+ist gleich dem Federweg.
 :::
 
 ::::
@@ -288,6 +311,9 @@ Vier Unbekannte, drei Gleichungen: **einfach statisch unbestimmt**.
 ::: {.schritt zeige="system kinematik" dimmen="system" zoom="110 31 10 10"}
 ### ② Kinematik: Drehung um A
 
+Die Stäbe hängen am Balken: Jedes Stabende macht **dieselbe Verschiebung** wie der Balkenpunkt, an dem es
+angeschlossen ist ($I$ für Stab 1, $II$ für Stab 2). Wir beschreiben also zuerst, wie sich der Balken bewegt.
+
 Der starre Balken kann sich nur um $A$ drehen, um einen kleinen Winkel $\varphi$. Bei kleinen Winkeln dürfen wir
 die Kreisbahn der Punkte durch ihre **Tangente** ersetzen: Beide Punkte bewegen sich senkrecht nach unten.
 
@@ -299,7 +325,8 @@ u_2 &= L\,\varphi
 \qquad\Rightarrow\qquad u_1 = 2\,u_2
 $$
 
-Stab 1 wird um $u_1$ **kürzer**: $\Delta L_1 = -u_1$.
+Stab 1 steht senkrecht unter Punkt $I$; sein oberes Ende geht um $u_1$ nach unten, er wird um $u_1$
+**kürzer**: $\Delta L_1 = -u_1$.
 
 ::: {.vertiefung titel="Ausführlicher: Warum dürfen wir kleine Winkel annehmen?"}
 Die Stäbe verformen sich elastisch, um Bruchteile eines Millimeters. Der Balken dreht sich deshalb nur um einen
@@ -318,13 +345,23 @@ $$
 \Delta L_2 = u_2\,\sin\alpha
 $$
 
-Der Punkt entfernt sich von $C$: Stab 2 wird länger. Mit $u_1 = 2\,u_2$ und $\Delta L_1 = -u_1$:
+Der Punkt entfernt sich von $C$: Stab 2 wird länger. Zusammengefasst, alles über die Drehung des Balkens:
 
 $$
--\Delta L_1 = \frac{2\,\Delta L_2}{\sin\alpha}
+\begin{aligned}
+-\Delta L_1 &= u_1\\[2pt]
+&= 2\,u_2\\[2pt]
+\Delta L_2 &= u_2\,\sin\alpha
+\end{aligned}
 $$
 
-Das ist die Verträglichkeitsbedingung.
+$u_2$ eliminiert:
+
+$$
+-\Delta L_1 = \frac{2\,\Delta L_2}{\sin\alpha} \qquad(4)
+$$
+
+Das ist die **Verträglichkeitsbedingung**, noch ganz ohne Kräfte.
 :::
 
 ::: {.schritt zeige="system fkb" dimmen="system" zoom="110 31 10 10"}
@@ -339,16 +376,16 @@ $$
 \end{aligned}
 $$
 
-Eingesetzt in die Verträglichkeitsbedingung, mit $\sin\alpha = 2/\sqrt5$:
+Eingesetzt in (4), mit $\sin\alpha = 2/\sqrt5$:
 
 $$
 \begin{aligned}
 -\frac{F_{S1}\,L}{E A} &= \frac{2\,F_{S2}\,\sqrt5\,L}{E A} \cdot \frac{\sqrt5}{2}\\[4pt]
-F_{S1} &= -5\,F_{S2} &&\qquad(4)
+F_{S1} &= -5\,F_{S2} &&\qquad(5)
 \end{aligned}
 $$
 
-Das ist die fehlende vierte Gleichung.
+Das ist die fehlende Gleichung.
 :::
 
 ::: {.schritt zeige="system fkb" dimmen="system" zoom="110 31 10 10"}
@@ -356,13 +393,13 @@ Das ist die fehlende vierte Gleichung.
 
 $$
 \begin{aligned}
-&\text{(4) in (3):}\\
+&\text{(5) in (3):}\\
 &\qquad \begin{aligned}
 2L\,F - 10L\,F_{S2} - L\,F_{S2}\sin\alpha &= 0\\[2pt]
 F_{S2} &= \frac{2F}{10 + \sin\alpha}\\[2pt]
 &= 0{,}184\,F
 \end{aligned}\\[6pt]
-&\text{aus (4):}\quad \begin{aligned} F_{S1} &= -5\,F_{S2}\\ &= -0{,}918\,F \end{aligned}\\[6pt]
+&\text{aus (5):}\quad \begin{aligned} F_{S1} &= -5\,F_{S2}\\ &= -0{,}918\,F \end{aligned}\\[6pt]
 &\text{aus (1):}\quad \begin{aligned} F_{AH} &= -F_{S2}\cos\alpha\\ &= -0{,}082\,F \end{aligned}\\[6pt]
 &\text{aus (2):}\quad \begin{aligned} F_{AV} &= F + F_{S1} - F_{S2}\sin\alpha\\ &= -0{,}082\,F \end{aligned}
 \end{aligned}
@@ -406,12 +443,15 @@ Eine Gleichung, zwei Unbekannte: **einfach statisch unbestimmt**.
 ::: {.schritt zeige="system fkb vertraeglich" dimmen="system fkb" zoom="122 103 10 10"}
 ### ② Kinematik
 
-Der Kasten bleibt waagerecht und senkt sich als Ganzes. Beide Seile werden also um **denselben** Betrag
-länger:
+Die oberen Seilenden sitzen fest, die unteren hängen am Kasten. Jedes Seil wird also um so viel länger, wie
+sich sein Anschlusspunkt am Kasten senkt. Der Kasten bleibt waagerecht und senkt sich als Ganzes: Beide
+Anschlusspunkte gehen gleich weit nach unten, beide Seile werden um **denselben** Betrag länger:
 
 $$
 \Delta L_1 = \Delta L_2 \qquad(2)
 $$
+
+Das ist die Verträglichkeitsbedingung; die Kräfte kommen erst im nächsten Schritt.
 
 In Aufgabe 5.6 fehlte die Führung: Dort konnte sich der Balken schräg stellen, und das System war statisch
 bestimmt.

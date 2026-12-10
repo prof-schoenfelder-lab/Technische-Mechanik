@@ -19,5 +19,3 @@ e) Was ergibt sich für eine sehr weiche Feder ($c \to 0$) und für eine sehr st
 
 **Gegeben:** $q$ = 10 kN/m, $a$ = 1 m, $l$ = 1 m, Stab mit Kreisquerschnitt $d$ = 10 mm, $E$ = 210 000 N/mm²,
 $c$ = 50&nbsp;kN/mm
-
-*Nach Götz, Aufgabe 2.2.5.*

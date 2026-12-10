@@ -14,5 +14,3 @@ d) Wie groß ist die Sicherheit gegen Bruch?
 
 **Gegeben:** $l_1$ = 2 m, $A_1$ = 8 cm², $l_2$ = 1,5 m, $A_2$ = 7 cm², $d$ = 1,2 mm, $\Delta T$ = 40 K,
 $E$ = 210 000 N/mm², $\alpha_\mathrm{T}$ = 12&nbsp;·&nbsp;10⁻⁶&nbsp;1/K, $R_m$ = 650 N/mm²
-
-*Nach Götz, Aufgabe 2.2.4.*
